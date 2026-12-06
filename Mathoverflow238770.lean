@@ -334,7 +334,7 @@ private lemma b0 (k : Type) [CommRing k] {G K : Type}
   · rw [fa] at hfx ⊢; refine fsE fun g => ?_
     have hg : g = Fin.elim0 := sEl _ _; subst hg; have h0 := Finsupp.ext_iff.mp hfx (f ∘ Fin.elim0)
     have fb : (a7 k f 0 x) (f ∘ Fin.elim0) = x Fin.elim0 := by
-      rw [a7, lmapDomain_apply, Finsupp.mapDomain_apply (fun a b _ => sEl a b)]
+      rw [a7, lmapDomain_apply, Finsupp.mapDomain_apply_of_injective (fun a b _ => sEl a b)]
     simpa [fb] using h0
   · refine ⟨single Fin.elim0 (y Fin.elim0), trivial, (fa K _).mpr ?_⟩
     rw [bZ, sub_eq_zero]; refine fsE fun g => ?_
@@ -466,7 +466,7 @@ private lemma bh {h : Type} {m : ℕ} (_hm : 0 < m)
 private lemma dl {d : Type} (N : Submodule ℤ (d →₀ ℤ)) :
     Module.Free ℤ N := by
   classical
-  let r : d → d → Prop := WellOrderingRel; have fp : IsWellFounded d r := inferInstance
+  let r : d → d → Prop := WellOrderingRel
   have fy : IsWellOrder d r := inferInstance
   let Ni : d → Submodule ℤ (d →₀ ℤ) := fun i =>
     { carrier := {x | x ∈ N ∧ ∀ j, r i j → x j = 0}
@@ -546,7 +546,7 @@ private lemma dl {d : Type} (N : Submodule ℤ (d →₀ ℤ)) :
     have hstep : ∀ (i : d) (z : N), (∀ j ∈ (z : d →₀ ℤ).support, r j i) →
         z ∈ Submodule.span ℤ (Set.range fb) := by
       intro i
-      refine fp.wf.induction (C := fun i => ∀ z : N,
+      refine fy.wf.induction (C := fun i => ∀ z : N,
         (∀ j ∈ (z : d →₀ ℤ).support, r j i) → z ∈ Submodule.span ℤ (Set.range fb))
         i fun i ih z hz => ?_
       by_cases hz0 : (z : d →₀ ℤ) = 0
@@ -4029,7 +4029,7 @@ private lemma ew {S L R : Type} [Group S] [Group L] [Group R]
       bA TL TR (ax fc fe TL TR (mx * (conGen (Ac iL iR)).mk' y)) =
         mx * (conGen (Ac iL iR)).mk' y := by
     intro y
-    refine FreeGroup.induction_on (C := fun y => ∀ mx : Ah iL iR,
+    refine FreeGroup.induction_on (motive := fun y => ∀ mx : Ah iL iR,
         bA TL TR (ax fc fe TL TR mx) = mx →
         bA TL TR (ax fc fe TL TR (mx * (conGen (Ac iL iR)).mk' y)) = mx * (conGen (Ac iL iR)).mk' y)
       y (fun mx ihx => by rwa [map_one, mul_one])
@@ -4983,7 +4983,7 @@ private lemma dI {N S Q : Type} [Group N] [Group S] [Group Q] [Countable S]
       rwa [fc] at hm
     · rw [b8]; exact fa (b5 S a.right)
   rw [IsPerfectGroup, eq_top_iff]; intro m _; change m ∈ CM; refine Con.induction_on m fun w => ?_
-  refine FreeGroup.induction_on (C := fun w => (conGen (Ac _ _)).mk' w ∈ CM) w CM.one_mem
+  refine FreeGroup.induction_on (motive := fun w => (conGen (Ac _ _)).mk' w ∈ CM) w CM.one_mem
     (fun g => by rcases g with a | b <;> [exact fb a; exact fa b])
     (fun _ ih => by rw [map_inv]; exact CM.inv_mem ih)
     (fun _ _ ihu ihv => by rw [map_mul]; exact CM.mul_mem ihu ihv)
