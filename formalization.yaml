@@ -1,0 +1,227 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-238770"
+  description: >-
+    Lean 4 formalization proving that a single countable infinite group can contain two
+    non-isomorphic finite subgroups (and arbitrarily large finite families of pairwise
+    non-isomorphic equal-order finite perfect subgroups inside a countable infinite perfect group)
+    whose inclusions are both integral group homology and integral group cohomology equivalences,
+    resolving MathOverflow question 238770 together with sharp order-24 coprime minimality and an
+    order-16 mod-2 cup-cube obstruction.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.KT"
+    - "math.AT"
+  msc2020:
+    - "20J05"
+    - "20J06"
+    - "18G15"
+    - "20E06"
+    - "20D99"
+    - "55R35"
+
+sources:
+  - id: "proof-paper"
+    type: "original-proof"
+    title: "Finite Groups Inside an Infinite Group with the Same Homology"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    year: 2026
+    relationship: "other"
+    author_endorsement: "participated"
+    notes: >-
+      Complete proof and exposition included in paper/mathoverflow_238770.tex and
+      paper/mathoverflow_238770.pdf.
+  - id: "mo-238770"
+    type: "forum"
+    title: "Finite groups inside an infinite group with the same homology"
+    authors:
+      - "Ilias A."
+    year: 2016
+    url: "https://mathoverflow.net/questions/238770"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      MathOverflow question 238770 (asked May 13, 2016; revised April 30, 2021), asking whether an
+      infinite group can contain two non-isomorphic finite subgroups (and a perfect-group variant)
+      whose inclusions induce isomorphisms on integral group homology in all degrees, together with
+      a comment by Todd Leason asking for the integral group cohomology analogue.
+  - id: "culler-1978"
+    type: "journal-article"
+    title: "Homology equivalent finite groups are isomorphic"
+    authors:
+      - "Marc Culler"
+    year: 1978
+    doi: "10.1090/S0002-9939-1978-0486195-0"
+    url: "https://doi.org/10.1090/S0002-9939-1978-0486195-0"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      Proves that any integral homology equivalence between finite groups is an isomorphism,
+      motivating the requirement of an infinite ambient group.
+  - id: "bdh-1980"
+    type: "journal-article"
+    title: "The topology of discrete groups"
+    authors:
+      - "Gilbert Baumslag"
+      - "Eldon Dyer"
+      - "Alex Heller"
+    year: 1980
+    doi: "10.1016/0022-4049(80)90040-7"
+    url: "https://doi.org/10.1016/0022-4049(80)90040-7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      Classical mitotic acyclic embedding theory informing the self-contained countable row-bounded
+      permutation construction of B_S in Mathoverflow238770.lean.
+
+status:
+  scope: >-
+    Complete axiom-free proof of MathOverflow question 238770, its perfect-group variant for
+    arbitrary finite family sizes r >= 2 (with an explicit order-126550947600 perfect pair), and
+    the companion integral cohomology upgrade, via a countable commutator-width-one Z-acyclic
+    overgroup construction, a general coprime split-amalgamation machine, an explicit order-24
+    witness Dic_3 x C_2 and S_3 x C_4 with closed-form all-degree integral homology, abelian
+    rigidity, sharp order-24 minimality for coprime surjective twists, and a degree-three mod-2
+    cup-cube obstruction separating Q_8 x C_2 and D_8 * C_4 of order 16.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization,
+        independent kernel and comparator verification, and companion AMS LaTeX paper authoring.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: >-
+        Problem sourced from MathOverflow question 238770 by Ilias A.; formalized from first
+        principles without sorry, decide tactic, native_decide, heartbeat overrides, or custom
+        axioms, and audited independently.
+  spend_usd: "not tracked"
+  notes: >-
+    Human author directed problem selection, prior-art verification, and submission review; Gemini
+    agents developed the proofs and Lean 4 formalization in Mathoverflow238770.lean and prepared
+    paper/mathoverflow_238770.tex.
+
+fidelity:
+  divergences: >-
+    None. All definitions use Mathlib's groupHomology, groupCohomology, Rep.trivial Z G Z,
+    commutator, and SemidirectProduct directly, and the main theorem proves the existence of an
+    infinite group K and non-isomorphic finite groups G and H admitting injective group
+    homomorphisms into K inducing integral homology isomorphisms in every degree n >= 0.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently checked against Challenge.lean using lean4export and comparator, audited with
+    leanchecker, and built with warningAsError and the Mathlib standard linter set enabled.
+
+alignment:
+  definitions:
+    - source: "Definition 1.1(1) (Integral homology equivalence)"
+      lean: "Mathoverflow238770.IsIntegralHomologyEquiv"
+      module: "Mathoverflow238770"
+      note: >-
+        Induced map on groupHomology with trivial Z coefficients is an isomorphism in all degrees.
+    - source: "Definition 1.1(2) (Integral cohomology equivalence)"
+      lean: "Mathoverflow238770.IsIntegralCohomologyEquiv"
+      module: "Mathoverflow238770"
+      note: >-
+        Induced map on groupCohomology with trivial Z coefficients is an isomorphism in all degrees.
+    - source: "Definition 1.1(3) (Perfect group)"
+      lean: "Mathoverflow238770.IsPerfectGroup"
+      module: "Mathoverflow238770"
+      note: >-
+        Perfection predicate commutator G = top.
+  statements:
+    - source: "Theorem 1.2 (Cohomology upgrade)"
+      lean: "Mathoverflow238770.isIntegralCohomologyEquiv_of_isIntegralHomologyEquiv"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        Every integral homology equivalence between groups is an integral cohomology equivalence.
+    - source: "Theorem 1.3 (Countable perfect acyclic overgroups)"
+      lean: "Mathoverflow238770.exists_countable_perfect_acyclic_overgroup"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        Every countable group embeds into a countable infinite Z-acyclic group of commutator width 1.
+    - source: "Theorem 1.4 (Coprime split-amalgamation machine)"
+      lean: "Mathoverflow238770.coprime_split_amalgamation_homology_equiv"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        For finite N, S, Q with gcd(|N|, |S|) = gcd(|N|, |Q|) = 1, every surjection Q -> S yields
+        an injective integral homology and cohomology equivalence N rtimes Q -> K into one countable
+        infinite K (perfect when Q is perfect and N is generated by S-displacements).
+    - source: "Theorem 1.5 (Order-24 witness and all-degree integral homology)"
+      lean: "Mathoverflow238770.order_twenty_four_witness_and_homology"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        Embeds Dic_3 x C_2 and S_3 x C_4 of order 24 into countable infinite K_24 as integral
+        homology and cohomology equivalences and computes H_n(K_24; Z) for all n >= 0.
+    - source: "Corollary 1.6 (Resolution of MathOverflow 238770)"
+      lean: "Mathoverflow238770.mathoverflow_238770"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        Existence of an infinite group K and non-isomorphic finite groups G, H with injective
+        integral homology equivalences G -> K and H -> K.
+    - source: "Theorem 1.7 (Arbitrary finite families of perfect subgroups)"
+      lean: "Mathoverflow238770.perfect_family_homology_equiv"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        For every r >= 2, embeds r pairwise non-isomorphic equal-order finite perfect groups into
+        one countable infinite perfect group as integral homology and cohomology equivalences.
+    - source: "Corollary 1.8 (Explicit order-126550947600 perfect pair)"
+      lean: "Mathoverflow238770.perfect_pair_mathoverflow_238770"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        Embeds two non-isomorphic finite perfect groups of order 60^2 * 7^4 * 11^4 = 126550947600
+        into one countable infinite perfect group as integral homology and cohomology equivalences.
+    - source: "Theorem 1.9 (Invariance and abelian rigidity)"
+      lean: "Mathoverflow238770.abelian_rigidity_and_invariants"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        Abelianization isomorphism, transfer of perfection, additive homology isomorphism, and
+        isomorphism of abelian groups admitting integral homology equivalences to a common target.
+    - source: "Theorem 1.10 (Sharp order-24 minimality for coprime surjective twists)"
+      lean: "Mathoverflow238770.coprime_semidirect_min_order_twenty_four"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        Any two non-isomorphic coprime semidirect products N rtimes Q formed via surjections onto a
+        common finite group S have order at least 24.
+    - source: "Theorem 1.11 (Order-16 mod-2 cup-cube obstruction)"
+      lean: "Mathoverflow238770.order_sixteen_cup_cube_obstruction"
+      module: "Mathoverflow238770"
+      status: "proved"
+      note: >-
+        No group K admits integral homology equivalences from both Q_8 x C_2 and D_8 * C_4 of
+        order 16, despite H_1(G; Z) = H_1(H; Z) = (Z/2Z)^3.

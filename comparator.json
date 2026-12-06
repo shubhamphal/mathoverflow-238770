@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow238770.isIntegralCohomologyEquiv_of_isIntegralHomologyEquiv",
+    "Mathoverflow238770.exists_countable_perfect_acyclic_overgroup",
+    "Mathoverflow238770.coprime_split_amalgamation_homology_equiv",
+    "Mathoverflow238770.order_twenty_four_witness_and_homology",
+    "Mathoverflow238770.mathoverflow_238770",
+    "Mathoverflow238770.perfect_family_homology_equiv",
+    "Mathoverflow238770.perfect_pair_mathoverflow_238770",
+    "Mathoverflow238770.abelian_rigidity_and_invariants",
+    "Mathoverflow238770.coprime_semidirect_min_order_twenty_four",
+    "Mathoverflow238770.order_sixteen_cup_cube_obstruction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

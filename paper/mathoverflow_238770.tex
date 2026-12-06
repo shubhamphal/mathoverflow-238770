@@ -1,0 +1,899 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\leandecl}[1]{\href{https://github.com/shubhamphal/mathoverflow-238770/blob/main/Mathoverflow238770.lean\#L#1}{\texttt{Mathoverflow238770.\allowbreak lean:\allowbreak\#L#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Finite Groups in an Infinite Group with the Same Homology]{Finite Groups Inside an Infinite Group\\with the Same Homology}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 20J05, 20J06; Secondary 18G15, 20E06, 20D99, 55R35}
+\keywords{Integral group homology, integral group cohomology, acyclic group, amalgamated free product, coprime semidirect product, perfect group, cup product}
+
+\begin{abstract}
+We prove that there exist a countable infinite group $K$ and two non-isomorphic finite subgroups $G$ and $H$ of $K$ whose inclusions induce isomorphisms on integral group homology $H_n(-; \mathbb{Z})$ and integral group cohomology $H^n(-; \mathbb{Z})$ in every degree $n \ge 0$. More generally, given finite groups $N$, $S$, and $Q$ with $\gcd(|N|, |S| |Q|) = 1$ and an action $\rho : S \to \mathrm{Aut}(N)$, we embed $S$ into a countable infinite $\mathbb{Z}$-acyclic group $B_S$ of commutator width one and form $K = ((N \rtimes_\rho S) *_S B_S) \times Q$; for every surjection $\pi : Q \to S$, the twisted diagonal embedding of $N \rtimes_{\rho \circ \pi} Q$ into $K$ is an integral homology and cohomology equivalence. Taking $N = C_3$, $S = C_2$, and $Q = C_4 \times C_2$ embeds $\mathrm{Dic}_3 \times C_2$ and $S_3 \times C_4$ of order $24$ into one countable infinite group $K_{24}$, whose integral homology is determined in all degrees. Twisting four-dimensional prime-field modules for distinct primes at least $7$ over $A_5 \times A_5$ embeds, for every $r \ge 2$, $r$ pairwise non-isomorphic equal-order finite perfect groups into one countable infinite perfect group, with an explicit pair of order $126550947600$. Finally, we prove abelian rigidity, sharp order-$24$ minimality for coprime surjective twists, and a degree-three mod-$2$ cup-cube obstruction ruling out the order-$16$ pair $Q_8 \times C_2$ and $D_8 * C_4$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem and main results}
+
+A fundamental rigidity theorem of Culler \cite{Cul78} asserts that if $G$ and $H$ are finite groups and $f : G \to H$ is a group homomorphism inducing an isomorphism $f_* : H_n(G; \mathbb{Z}) \to H_n(H; \mathbb{Z})$ on integral group homology with trivial $\mathbb{Z}$-coefficients in every degree $n \ge 0$, then $f$ is an isomorphism; see also the cohomological criterion of Jackowski \cite{Jac78} and the finite-generation theorems of Swan \cite{Swa60} and Evens \cite{Eve61}. By contrast, two non-isomorphic finite groups can have abstractly isomorphic integral homology groups in all degrees, and infinite groups exhibit much greater homological flexibility, as seen in the work of Kan and Thurston \cite{KT76}, Hausmann and Husemoller \cite{HH79}, Baumslag, Dyer, and Heller \cite{BDH80}, Maunder \cite{Mau81}, Baumslag, Dyer, and Miller \cite{BDM83}, and Bridson and Grunewald \cite{BG04}.
+
+In May 2016 (revised April 2021), Ilias A. \cite{Ili16} asked whether a single infinite group $K$ can contain two non-isomorphic finite subgroups $G$ and $H$ such that both subgroup inclusions $G \hookrightarrow K$ and $H \hookrightarrow K$ induce isomorphisms on integral group homology in every degree, and further raised the strong variant in which the groups are perfect (trivial in degree one). In the comments on \cite{Ili16}, user51223 and Ilias A. noted the finite-target impossibility following from Culler \cite{Cul78}, Stefan Kohl restored the open question, and Todd Leason asked the companion question of finding an infinite group $K$ with a finite subgroup whose inclusion induces an isomorphism in integral group cohomology.
+
+In this paper we give a complete, self-contained, elementary affirmative solution to the question of Ilias A. \cite{Ili16}, to its strong perfect-group variant (simultaneously for arbitrarily large finite families of pairwise non-isomorphic equal-order finite perfect subgroups), and to the companion integral cohomology question of Todd Leason, and we establish sharp minimality and multiplicative cohomology obstructions for small orders.
+
+\begin{definition}[Integral homology equivalence, integral cohomology equivalence, and perfection; \leandecl{120}, \leandecl{125}, \leandecl{130}]
+Let $G$ and $K$ be groups, and regard $\mathbb{Z}$ as a trivial module over both $G$ and $K$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item A group homomorphism $f : G \to K$ is an \emph{integral homology equivalence} if for every integer $n \ge 0$ the induced homomorphism $f_* : H_n(G; \mathbb{Z}) \to H_n(K; \mathbb{Z})$ is an isomorphism.
+\item A group homomorphism $f : G \to K$ is an \emph{integral cohomology equivalence} if for every integer $n \ge 0$ the induced homomorphism $f^* : H^n(K; \mathbb{Z}) \to H^n(G; \mathbb{Z})$ is an isomorphism.
+\item A group $G$ is \emph{perfect} if $G = [G, G]$, where $[G, G]$ is the commutator subgroup generated by all elements $[x, y] = x y x^{-1} y^{-1}$ with $x, y \in G$.
+\end{enumerate}
+\end{definition}
+
+Our first theorem is the standard universal-coefficient upgrade from integral homology equivalences to integral cohomology equivalences (proved via the mapping cone of the free inhomogeneous bar complex over any commutative coefficient ring $R$, specialized in the public statement to $R = \mathbb{Z}$).
+
+\begin{theorem}[Cohomology upgrade; \leandecl{911}]
+Every integral homology equivalence $f : G \to K$ between groups is an integral cohomology equivalence.
+\end{theorem}
+
+Our second theorem embeds any countable group into a countable infinite $\mathbb{Z}$-acyclic group of commutator width one.
+
+\begin{theorem}[Countable perfect acyclic overgroups; \leandecl{3569}]
+For every countable group $S$, there exist a countable infinite group $B_S$ and an injective group homomorphism $j : S \hookrightarrow B_S$ such that every element $b \in B_S$ has the form $b = x y x^{-1} y^{-1}$ for some $x, y \in B_S$ (in particular, $B_S$ is perfect) and $H_n(B_S; \mathbb{Z}) = 0$ for every integer $n \ge 1$.
+\end{theorem}
+
+Our third theorem is the general coprime split-amalgamation machine that converts distinct surjective homomorphisms $\pi : Q \to S$ into simultaneous injective integral homology and cohomology equivalences into a single countable infinite ambient group $K$.
+
+\begin{theorem}[Coprime split-amalgamation machine; \leandecl{4995}]
+Let $N$, $S$, and $Q$ be finite groups with $\gcd(|N|, |S|) = \gcd(|N|, |Q|) = 1$, and let $\rho : S \to \mathrm{Aut}(N)$ be a group homomorphism. Set
+\begin{equation}\label{eq:1}
+K = \bigl((N \rtimes_\rho S) *_S B_S\bigr) \times Q,
+\end{equation}
+where $S$ embeds into $N \rtimes_\rho S$ as the right factor $s \mapsto (1, s)$ and into a countable infinite $\mathbb{Z}$-acyclic group $B_S$ via Theorem 1.3. Then $K$ is countable and infinite, and the following hold:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item If $Q$ is perfect and $N$ is generated by the subset $\{y^{-1} \rho(s)(y) : y \in N,\; s \in S\}$, then $K$ is perfect.
+\item For every surjective group homomorphism $\pi : Q \to S$, writing $G_\pi = N \rtimes_{\rho \circ \pi} Q$ and denoting by $\iota_L : N \rtimes_\rho S \hookrightarrow (N \rtimes_\rho S) *_S B_S$ the left-factor inclusion, the twisted diagonal homomorphism
+\begin{equation}\label{eq:2}
+f_\pi : G_\pi \to K, \qquad f_\pi(x, q) = \bigl(\iota_L(x, \pi(q)),\, q\bigr),
+\end{equation}
+is injective and is both an integral homology equivalence and an integral cohomology equivalence.
+\end{enumerate}
+\end{theorem}
+
+Specializing Theorem 1.4 to $N = C_3$, $S = C_2$, and $Q = C_4 \times C_2$ gives an explicit order-$24$ solution together with the complete all-degree integral homology of the ambient group. Throughout, $\mathrm{Dic}_3 = C_3 \rtimes C_4$ denotes the dicyclic group of order $12$ (with a generator of $C_4$ inverting $C_3$) and $S_3 = C_3 \rtimes C_2$ denotes the symmetric group of degree $3$.
+
+\begin{theorem}[Order-$24$ witness and all-degree integral homology; \leandecl{7172}]
+There exist a countable infinite group $K_{24}$, two finite groups $G = \mathrm{Dic}_3 \times C_2$ and $H = S_3 \times C_4$ of order $|G| = |H| = 24$ with centers $Z(G) \cong C_2 \times C_2$ and $Z(H) \cong C_4$ (hence $G \not\cong H$), and injective group homomorphisms $f : G \hookrightarrow K_{24}$ and $g : H \hookrightarrow K_{24}$ that are both integral homology equivalences and integral cohomology equivalences. Moreover, the integral homology of $K_{24}$ is given in every degree by
+\begin{equation}\label{eq:3}
+H_n(K_{24}; \mathbb{Z}) \cong \begin{cases} \mathbb{Z}, & n = 0, \\ (\mathbb{Z}/2\mathbb{Z})^m, & n = 2m \text{ with } m \ge 1, \\ \mathbb{Z}/4\mathbb{Z} \times (\mathbb{Z}/2\mathbb{Z})^{2k+1}, & n = 4k + 1 \text{ with } k \ge 0, \\ \mathbb{Z}/3\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z} \times (\mathbb{Z}/2\mathbb{Z})^{2k+2}, & n = 4k + 3 \text{ with } k \ge 0. \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Resolution of the question of Ilias A. \cite{Ili16}; \leandecl{7311}]
+There exist an infinite group $K$, two non-isomorphic finite groups $G$ and $H$, and injective integral homology equivalences $f : G \hookrightarrow K$ and $g : H \hookrightarrow K$.
+\end{corollary}
+
+Applying Theorem 1.4 with $S = A_5$ and the four-dimensional zero-sum permutation modules over $r$ distinct primes $p_0, \dots, p_{r-1} \ge 7$ resolves the strong perfect variant for families of arbitrary finite cardinality $r \ge 2$.
+
+\begin{theorem}[Arbitrary finite families of perfect subgroups; \leandecl{7753}]
+For every integer $r \ge 2$, there exist a countable infinite perfect group $K_r$, finite perfect groups $G_0, \dots, G_{r-1}$ of a single common finite order with $G_i \not\cong G_j$ for all $i \ne j$, and injective homomorphisms $f_i : G_i \hookrightarrow K_r$ ($0 \le i < r$) that are both integral homology equivalences and integral cohomology equivalences.
+\end{theorem}
+
+\begin{corollary}[Explicit perfect pair; \leandecl{7789}]
+There exist a countable infinite perfect group $K$, two non-isomorphic finite perfect groups $G$ and $H$ of common order
+\begin{equation}\label{eq:4}
+|G| = |H| = 60^2 \cdot 7^4 \cdot 11^4 = 126550947600,
+\end{equation}
+and injective homomorphisms $f : G \hookrightarrow K$ and $g : H \hookrightarrow K$ that are both integral homology equivalences and integral cohomology equivalences.
+\end{corollary}
+
+Finally, we analyze necessary conditions, sharp order-$24$ minimality for Theorem 1.4, and the smallest candidate prime-power order $16$. Here $Q_8$ is the quaternion group of order $8$ and $D_8 * C_4$ is the central product of the dihedral group $D_8$ and the cyclic group $C_4$ amalgamating their unique central subgroups of order $2$ (the finite Pauli group of order $16$).
+
+\begin{theorem}[Invariance and abelian rigidity; \leandecl{7856}]
+Let $f : G \to K$ and $g : H \to K$ be integral homology equivalences between arbitrary groups. Then $G/[G, G] \cong H/[H, H]$, $G$ is perfect if and only if $K$ is perfect (and hence if and only if $H$ is perfect), $H_n(G; \mathbb{Z}) \cong H_n(H; \mathbb{Z})$ for every $n \ge 0$, and if $G$ and $H$ are abelian then $G \cong H$.
+\end{theorem}
+
+\begin{theorem}[Sharp order-$24$ minimality for coprime surjective twists; \leandecl{8078}]
+Let $N$, $S$, and $Q$ be finite groups with $\gcd(|N|, |Q|) = 1$, let $\rho : S \to \mathrm{Aut}(N)$ be a homomorphism, and let $\pi_1, \pi_2 : Q \to S$ be surjective homomorphisms. If $N \rtimes_{\rho \circ \pi_1} Q \not\cong N \rtimes_{\rho \circ \pi_2} Q$, then $|N \rtimes_{\rho \circ \pi_1} Q| = |N \rtimes_{\rho \circ \pi_2} Q| \ge 24$.
+\end{theorem}
+
+\begin{theorem}[Order-$16$ mod-$2$ cup-cube obstruction; \leandecl{8474}]
+The non-isomorphic finite $2$-groups $G = Q_8 \times C_2$ and $H = D_8 * C_4$ satisfy $|G| = |H| = 16$ and $H_1(G; \mathbb{Z}) \cong H_1(H; \mathbb{Z}) \cong (\mathbb{Z}/2\mathbb{Z})^3$, yet there exist no group $K$ (finite or infinite) and no group homomorphisms $f : G \to K$ and $g : H \to K$ (even without assuming injectivity) such that both $f$ and $g$ are integral homology equivalences.
+\end{theorem}
+
+\subsection{Relation to the literature and proof strategy}
+
+Our construction builds on several classical threads in homological group theory while combining them into a direct algebraic mechanism tailored to simultaneous subgroup embeddings.
+
+First, embedding an arbitrary countable group $S$ into a countable $\mathbb{Z}$-acyclic group $B_S$ dates back to the mitotic and binate group theory of Baumslag, Dyer, and Heller \cite{BDH80} and Berrick \cite{Ber89}, together with the suspension and flasque dissipation argument of Mather \cite{Mat71} and de la Harpe and McDuff \cite{dHM83}; see also Higman, Neumann, and Neumann \cite{HNN49} for classical countable overgroup embeddings. In Section 3 we give a completely self-contained permutation-group realization of $S \hookrightarrow B_S$ by iterating row-bounded permutations on $\mathbb{N} \times \mathbb{N}$ via a triple-block splitting that keeps both diagonal copies inside the row-bounded subgroup while conjugating the second copy to the joint diagonal by a single block-shift permutation, yielding commutator width one and $H_n(B_S; \mathbb{Z}) = 0$ for all $n \ge 1$ without any external spectral sequence.
+
+Second, from the topological viewpoint of Kan and Thurston \cite{KT76}, Hausmann and Husemoller \cite{HH79}, and Maunder \cite{Mau81}, the maps $f_\pi : G_\pi \hookrightarrow K$ induce acyclic maps $BG_\pi \to BK$, whereas the Kan--Thurston construction itself produces homology-equivalence surjections $K \twoheadrightarrow G$ rather than subgroup inclusions of distinct finite groups into one $K$. Related uses of acyclic groups and amalgamated products in group theory appear in Baumslag, Dyer, and Miller \cite{BDM83} and Bridson and Grunewald \cite{BG04}. As noted in Remark 4.4, if one substitutes a finitely presented $\mathbb{Z}$-acyclic overgroup $B_S$ of the finite group $S$ from Baumslag, Dyer, and Miller \cite{BDM83} in place of our countable binate hull, the exact same proof of Theorem 1.4 makes the ambient groups $K$, $K_{24}$, and $K_r$ finitely presented (and finitely presented perfect in Theorem 1.7 and Corollary 1.8).
+
+Third, the amalgamation and homology arguments in Section 4 follow the classical coset-tree and group-homology framework of Serre \cite{Ser80} and Brown \cite{Bro82}, executed directly over the localizations $\mathbb{Z}[1/|N|]$ and $\mathbb{Z}[1/(|S| |Q|)]$ and glued integrally via a B\'ezout identity. On the left factor $M = (N \rtimes_\rho S) *_S B_S$, inverting $|N|$ kills the normal subgroup $N$ and collapses $M$ to the $\mathbb{Z}$-acyclic group $B_S$, while inverting $|S| |Q|$ replaces both $G_\pi$ and $N \rtimes_\rho S$ by the $S$-coinvariants of the homology of $N$ (using surjectivity of $\pi : Q \to S$ to equate $Q$-coinvariants with $S$-coinvariants) and collapses $M$ to the same coinvariants by Mayer--Vietoris and acyclicity of $B_S$.
+
+Fourth, the order-$24$ pair $\mathrm{Dic}_3 \times C_2 = Q_{12} \times C_2$ and $S_3 \times C_4 = D_6 \times C_4$ in Theorem 1.5 is the $p = 3$ member of the classical family $Q_{4p} \times C_2$ versus $D_{2p} \times C_4$ (for odd primes $p$), well known from the unstable and stable $p$-local homotopy theory of classifying spaces in Martino and Priddy \cite{MP96}: the $2$-Sylow subgroups of both groups are isomorphic to $C_4 \times C_2$, while the odd-prime normal subgroup $C_p$ has identical $C_2$-fusion in both groups, yet the global extensions differ because $\ker(\pi_a) = 2 C_4 \times C_2 \cong C_2 \times C_2$ whereas $\ker(\pi_b) = C_4 \times \{1\} \cong C_4$. For every odd prime $p$, Theorem 1.4 with $N = C_p$, $S = C_2$, and $Q = C_4 \times C_2$ embeds $Q_{4p} \times C_2$ and $D_{2p} \times C_4$ (of order $8p$) into one countable infinite group $K_{8p}$.
+
+Fifth, for non-coprime prime-power groups, Theorem 1.2 converts any common integral homology target $G \to K \leftarrow H$ (with arbitrary coefficient ring $R$, in particular $R = \mathbb{F}_2$) into an isomorphism of cohomology rings $H^*(G; \mathbb{F}_2) \cong H^*(H; \mathbb{F}_2)$ respecting cup products. Thus the pair $Q_8 \times C_2$ and $D_8 * C_4$ of order $16$, despite sharing the same low-degree additive integral homology through degree $4$ and the same mod-$2$ Betti numbers through degree $5$, is obstructed by the cubic cone $\{\alpha \in H^1(-; \mathbb{F}_2) : \alpha^3 = 0\}$, which has cardinality $4$ for $Q_8 \times C_2$ and cardinality $1$ for $D_8 * C_4$.
+
+All definitions and theorems stated in Section 1.1 have been formalized and mechanically verified from first principles, with exact declaration anchors linking every result to the accompanying formal development.
+
+\section{Bar-Complex Homological Preliminaries and Cohomology Upgrade}
+
+Throughout this section, let $k$ be a commutative ring with identity and let $G$ and $K$ be groups. We recall the inhomogeneous and homogeneous bar complexes with trivial $k$-coefficients (see Brown \cite{Bro82}, Chapter III) and establish three self-contained tools used throughout the paper: the mapping-cone universal coefficient theorem (proving Theorem 1.2), the B\'ezout gluing criterion from coprime localizations, and coinvariant and transfer equivalences on homogeneous orbit chains.
+
+\subsection{Inhomogeneous chains, cochains, and the mapping-cone cohomology upgrade}
+
+For each integer $n \ge 0$, let $C_n(G; k) = k[G^n]$ be the free $k$-module on $n$-tuples $g = (g_0, \dots, g_{n-1}) \in G^n$, with inhomogeneous boundary $d_n : C_{n+1}(G; k) \to C_n(G; k)$ given on basis elements by
+
+\begin{equation}\label{eq:5}
+d_n(g_0, \dots, g_n) = (g_1, \dots, g_n) + \sum_{j=0}^{n-1} (-1)^{j+1} (g_0, \dots, g_j g_{j+1}, \dots, g_n) + (-1)^{n+1} (g_0, \dots, g_{n-1}).
+\end{equation}
+
+Then $d_n \circ d_{n+1} = 0$, $d_0(g_0) = () - () = 0$, and $H_n(G; k) = \ker(d_{n-1}) / \mathrm{im}(d_n)$ (with $d_{-1} = 0$, so $H_0(G; k) \cong k$ for every group $G$, and every homomorphism $f : G \to K$ automatically induces an isomorphism on $H_0(-; k)$). Dually, $C^n(G; k) = \mathrm{Fun}(G^n, k) \cong \mathrm{Hom}_k(C_n(G; k), k)$ carries the coboundary $d^n : C^n(G; k) \to C^{n+1}(G; k)$ given by $(d^n \varphi)(g) = \varphi(d_n(g))$, with $H^n(G; k) = \ker(d^n) / \mathrm{im}(d^{n-1})$. A homomorphism $f : G \to K$ induces the chain map $f_\# : C_n(G; k) \to C_n(K; k)$ sending $(g_0, \dots, g_{n-1})$ to $(f(g_0), \dots, f(g_{n-1}))$ and the cochain map $f^\# : C^n(K; k) \to C^n(G; k)$ sending $\psi$ to $\psi \circ f^n$.
+
+\begin{lemma}[Acyclic free complexes are contractible and have vanishing dual cohomology]
+Let
+\[
+\dots \xrightarrow{\partial_2} F_2 \xrightarrow{\partial_1} F_1 \xrightarrow{\partial_0} F_0 \to 0
+\]
+be a chain complex of free $\mathbb{Z}$-modules such that $H_0(F_*) = F_0 / \mathrm{im}(\partial_0) = 0$ and $H_n(F_*) = \ker(\partial_{n-1}) / \mathrm{im}(\partial_n) = 0$ for all $n \ge 1$. Then there exist $\mathbb{Z}$-linear maps $s_n : F_n \to F_{n+1}$ ($n \ge 0$) satisfying $\partial_0 s_0 = \mathrm{id}_{F_0}$ and $\partial_{n+1} s_{n+1} + s_n \partial_n = \mathrm{id}_{F_{n+1}}$ for all $n \ge 0$. Consequently, for every commutative ring $k$, $H_n(F_* \otimes_{\mathbb{Z}} k) = 0$ and $H^n(\mathrm{Hom}_{\mathbb{Z}}(F_*, k)) = 0$ for all $n \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Set $B_n = \mathrm{im}(\partial_n) \subseteq F_n$. Since $F_n$ is a free abelian group, its subgroup $B_n$ is also free abelian (every subgroup of a free $\mathbb{Z}$-module is free: choosing a well-ordering on a basis $\{e_i\}_{i \in I}$ of $F_n$, let $F_{< i}$ and $F_{\le i}$ be the spans of $\{e_j : j < i\}$ and $\{e_j : j \le i\}$; for each $i$, projection onto the $e_i$-coordinate embeds $(B_n \cap F_{\le i}) / (B_n \cap F_{< i})$ as a subgroup $J_i = m_i \mathbb{Z}$ of $\mathbb{Z}$, and picking $b_i \in B_n \cap F_{\le i}$ with $e_i$-coordinate $m_i$ whenever $m_i > 0$ yields a $\mathbb{Z}$-basis of $B_n$ by transfinite induction on the maximum support index). Since $\partial_n : F_{n+1} \twoheadrightarrow B_n$ is surjective onto a free $\mathbb{Z}$-module, it admits a $\mathbb{Z}$-linear section $\sigma_n : B_n \to F_{n+1}$ with $\partial_n \sigma_n = \mathrm{id}_{B_n}$.
+
+We construct $s_n : F_n \to F_{n+1}$ recursively. For $n = 0$, $B_0 = F_0$ by $H_0(F_*) = 0$, so $s_0 = \sigma_0$ satisfies $\partial_0 s_0 = \mathrm{id}_{F_0}$. Given $s_n$ satisfying $\partial_n s_n + s_{n-1} \partial_{n-1} = \mathrm{id}_{F_n}$ (with $s_{-1} = 0$), observe that for every $x \in F_{n+1}$,
+
+\[
+\partial_n\bigl(x - s_n(\partial_n x)\bigr) = \partial_n x - (\partial_n s_n)(\partial_n x) = s_{n-1}(\partial_{n-1} \partial_n x) = 0,
+\]
+
+so $x - s_n(\partial_n x) \in \ker(\partial_n) = B_{n+1}$ by $H_{n+1}(F_*) = 0$. Defining $s_{n+1}(x) = \sigma_{n+1}(x - s_n(\partial_n x))$ gives $\partial_{n+1} s_{n+1}(x) = x - s_n(\partial_n x)$. The contracting homotopy $\{s_n\}$ is preserved by every additive functor, so both $F_* \otimes_{\mathbb{Z}} k$ and $\mathrm{Hom}_{\mathbb{Z}}(F_*, k)$ are contractible and have zero homology and cohomology in all degrees.
+\end{proof}
+
+\begin{proposition}[Universal coefficient preservation for homology and cohomology]
+Let $f : G \to K$ be an integral homology equivalence. Then for every commutative ring $k$ and every integer $n \ge 0$, the induced maps $f_* : H_n(G; k) \to H_n(K; k)$ and $f^* : H^n(K; k) \to H^n(G; k)$ are isomorphisms.
+\end{proposition}
+
+\begin{proof}
+Form the algebraic mapping cone $M_* = \mathrm{Cone}(f_\#)$ of $f_\# : C_*(G; \mathbb{Z}) \to C_*(K; \mathbb{Z})$, defined by $M_0 = C_0(K; \mathbb{Z})$, $M_{n+1} = C_{n+1}(K; \mathbb{Z}) \oplus C_n(G; \mathbb{Z})$, and differentials $\partial_0(y, x) = d_0(y) + f_\#(x)$ and $\partial_{n+1}(y, x) = (d_{n+1}(y) + f_\#(x), -d_n(x))$. Each $M_n$ is a free $\mathbb{Z}$-module, $\partial_n \circ \partial_{n+1} = 0$, and the exactness of $M_*$ checks directly:
+
+\begin{itemize}[leftmargin=1.8em]
+\item In degree $0$, $f_\#(()) = ()$ implies $\partial_0(0, ()) = ()$, so $\mathrm{im}(\partial_0) = C_0(K; \mathbb{Z})$ and $H_0(M_*) = 0$.
+\item In degree $n + 1$, let $(y, x) \in \ker(\partial_n)$, so $d_n(y) + f_\#(x) = 0$ and (when $n \ge 1$) $d_{n-1}(x) = 0$. Thus $x$ is a cycle in $C_n(G; \mathbb{Z})$ with $f_\#(x) = -d_n(y)$ a boundary in $C_n(K; \mathbb{Z})$. By injectivity of $f_* : H_n(G; \mathbb{Z}) \to H_n(K; \mathbb{Z})$, $x = d_n(u)$ for some $u \in C_{n+1}(G; \mathbb{Z})$. Then $d_n(y + f_\#(u)) = d_n(y) + f_\#(x) = 0$, so by surjectivity of $f_* : H_{n+1}(G; \mathbb{Z}) \to H_{n+1}(K; \mathbb{Z})$ there exist $w \in \ker(d_n) \subseteq C_{n+1}(G; \mathbb{Z})$ and $z \in C_{n+2}(K; \mathbb{Z})$ with $y + f_\#(u) = f_\#(w) + d_{n+1}(z)$. Setting $u' = w - u$ yields $d_n(u') = -x$ and $d_{n+1}(z) + f_\#(u') = y$, hence $(y, x) = \partial_{n+1}(z, u')$.
+\end{itemize}
+
+By Lemma 2.1, $M_*$ admits a $\mathbb{Z}$-linear contracting homotopy $\{s_n\}$. Base-changing by $- \otimes_{\mathbb{Z}} k$ identifies $M_* \otimes_{\mathbb{Z}} k$ with the mapping cone of $f_\# : C_*(G; k) \to C_*(K; k)$, whose exactness yields bijectivity of $f_* : H_n(G; k) \to H_n(K; k)$ for all $n \ge 0$: if $f_\#(x) = d_n(y)$ with $d_{n-1}(x) = 0$, then $\partial_n(-y, x) = 0$, so $(-y, x) = \partial_{n+1}(z, u)$ gives $x = -d_n(u)$; if $d_n(y) = 0$, then $\partial_{n-1}(y, 0) = 0$ (or $y = f_\#(y)$ for $n = 0$), and $(y, 0) = \partial_n(z, u)$ gives $y = d_n(z) + f_\#(u)$ with $d_{n-1}(u) = 0$.
+
+Similarly, applying $\mathrm{Hom}_{\mathbb{Z}}(-, k)$ gives exactness of the dual mapping cone with cochain groups $M^0 = C^0(K; k)$ and $M^{n+1} = C^{n+1}(K; k) \oplus C^n(G; k)$ and coboundaries $\delta^0(\psi) = (d^0 \psi, f^\# \psi)$ and $\delta^{n+1}(\psi, \alpha) = (d^{n+1} \psi, f^\# \psi - d^n \alpha)$. For $n = 0$, $\ker(\delta^0) = 0$ shows injectivity of $f^*$ on $H^0$, and given $\alpha \in \ker(d^0)$, $\delta^1(0, \alpha) = (0, 0)$ yields $\psi \in C^0(K; k)$ with $(d^0 \psi, f^\# \psi) = (0, \alpha)$, showing surjectivity on $H^0$. For every $n \ge 0$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Injectivity of $f^*$ on $H^{n+1}$}: if $\psi \in \ker(d^{n+1})$ satisfies $f^\# \psi = d^n \alpha$, then $\delta^{n+1}(\psi, \alpha) = (0, 0)$, so there exists $\beta$ (for $n = 0$) or $(\beta, \gamma)$ (for $n \ge 1$) with $d^n \beta = \psi$, so $[\psi] = 0$ in $H^{n+1}(K; k)$.
+\item \emph{Surjectivity of $f^*$ on $H^{n+1}$}: if $\alpha \in \ker(d^{n+1})$, then $\delta^{n+2}(0, -\alpha) = (0, d^{n+1} \alpha) = (0, 0)$, so $(0, -\alpha) = \delta^{n+1}(\psi, \beta)$ for some $(\psi, \beta) \in M^{n+1}$. Thus $d^{n+1} \psi = 0$ and $f^\# \psi - d^n \beta = -\alpha$, whence $f^\#(-\psi) = \alpha - d^n \beta$ and $f^*([-\psi]) = [\alpha]$ in $H^{n+1}(G; k)$.
+\end{itemize}
+\end{proof}
+
+\emph{Proof of Theorem 1.2.} Apply Proposition 2.2 with $k = \mathbb{Z}$.
+\subsection{Coprime localization gluing, inner automorphisms, and finite-order annihilation}
+
+For a positive integer $m \ge 1$, let $\mathbb{Z}[1/m]$ denote the localization of $\mathbb{Z}$ at the multiplicative submonoid $\{m^t : t \ge 0\}$. Because $C_n(G; \mathbb{Z}[1/m]) \cong C_n(G; \mathbb{Z}) \otimes_{\mathbb{Z}} \mathbb{Z}[1/m]$ and every chain has finite support, clearing denominators shows that a cycle $c \in C_n(G; \mathbb{Z})$ becomes a boundary in $C_n(G; \mathbb{Z}[1/m])$ if and only if $m^t c \in \mathrm{im}(d_n)$ for some $t \ge 0$, and every cycle in $C_n(G; \mathbb{Z}[1/m])$ has the form $m^{-t} c$ for an integral cycle $c \in C_n(G; \mathbb{Z})$.
+
+\begin{lemma}[B\'ezout gluing for coprime localizations]
+Let $m_1, m_2 \ge 1$ be coprime positive integers and let $f : G \to K$ be a group homomorphism. If $f_* : H_n(G; \mathbb{Z}[1/m_i]) \to H_n(K; \mathbb{Z}[1/m_i])$ is an isomorphism for both $i = 1$ and $i = 2$ and every $n \ge 1$, then $f$ is an integral homology equivalence.
+\end{lemma}
+
+\begin{proof}
+Degree $0$ is automatic because both $H_0(G; \mathbb{Z})$ and $H_0(K; \mathbb{Z})$ identify with $\mathbb{Z}$ via the identity on coefficients. Fix $n \ge 1$.
+
+For injectivity, let $z \in H_n(G; \mathbb{Z})$ with $f_*(z) = 0$. Representing $z$ by an integral cycle $c$, its image vanishes in $H_n(G; \mathbb{Z}[1/m_i])$ for $i = 1, 2$, so there exist $t_1, t_2 \ge 0$ with $m_1^{t_1} z = 0$ and $m_2^{t_2} z = 0$. Since $\gcd(m_1^{t_1}, m_2^{t_2}) = 1$, there exist $u, v \in \mathbb{Z}$ with $u m_1^{t_1} + v m_2^{t_2} = 1$, giving $z = u (m_1^{t_1} z) + v (m_2^{t_2} z) = 0$.
+
+For surjectivity, let $w \in H_n(K; \mathbb{Z})$. By surjectivity of $f_*$ over $\mathbb{Z}[1/m_i]$ and denominator clearing, there exist $t_1, t_2 \ge 0$ and classes $z_1, z_2 \in H_n(G; \mathbb{Z})$ such that $m_1^{t_1} w = f_*(z_1)$ and $m_2^{t_2} w = f_*(z_2)$ (indeed, if $f_*(m_i^{-s_i} c_i) = w$ in $H_n(K; \mathbb{Z}[1/m_i])$, then $m_i^{r_i}(f_*(c_i) - m_i^{s_i} w) = 0$ for some $r_i \ge 0$, so $t_i = r_i + s_i$ and $z_i = m_i^{r_i} [c_i]$ work). Choosing $u, v \in \mathbb{Z}$ with $u m_1^{t_1} + v m_2^{t_2} = 1$ gives $w = f_*(u z_1 + v z_2)$.
+\end{proof}
+
+We also record three classical properties of group homology (Brown \cite{Bro82}, Chapters II--III), each verified directly by explicit chain homotopies:
+
+\begin{lemma}[Conjugation invariance, transfer annihilation, and direct-product projections]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every group $G$, every $w \in G$, every commutative ring $k$, and every $n \ge 0$, conjugation $c_w(x) = w x w^{-1}$ induces the identity on $H_n(G; k)$.
+\item For every finite group $G$, every commutative ring $k$, and every $n \ge 1$, $|G| \cdot H_n(G; k) = 0$. In particular, if $|G|$ is invertible in $k$, then $H_n(G; k) = 0$ for all $n \ge 1$.
+\item Let $G_1$ and $G_2$ be groups and $k$ a commutative ring. If $H_n(G_1; k) = 0$ for all $n \ge 1$, then the second projection $\mathrm{pr}_2 : G_1 \times G_2 \to G_2$ induces an isomorphism $H_n(G_1 \times G_2; k) \to H_n(G_2; k)$ for all $n \ge 0$; symmetrically, if $H_n(G_2; k) = 0$ for all $n \ge 1$, then $\mathrm{pr}_1$ induces an isomorphism on $H_n(-; k)$ for all $n \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), define the prism operator $P_n : C_n(G; k) \to C_{n+1}(G; k)$ by
+
+\[
+P_n(g_0, \dots, g_{n-1}) = \sum_{p=0}^n (-1)^p \bigl(g_0, \dots, g_{p-1},\, w^{-1},\, c_w(g_p), \dots, c_w(g_{n-1})\bigr).
+\]
+
+Adjacent terms cancel along the diagonal contractions $(p, p)$, while the boundary terms yield $(d_n P_n + P_{n-1} d_{n-1})(g) = (c_w)_\#(g) - g$.
+
+For (2), pass to the homogeneous standard complex $\widetilde{C}_n(G; k) = k[G^{n+1}]$ with left diagonal $G$-action $g \cdot (u_0, \dots, u_n) = (g u_0, \dots, g u_n)$ and face boundary
+\[
+\widetilde{d}_n(u_0, \dots, u_{n+1}) = \sum_{j=0}^{n+1} (-1)^j (u_0, \dots, \widehat{u}_j, \dots, u_{n+1}).
+\]
+Its coinvariant complex $\widetilde{C}_n(G; k)_G$ identifies with $C_n(G; k)$ by mapping each class $[1, g_0, g_0 g_1, \dots,\allowbreak g_0 \dots g_{n-1}]$ to $(g_0, \dots, g_{n-1})$. On $\widetilde{C}_*(G; k)$, the cone operator $h_n(u_0, \dots, u_n) = (1, u_0, \dots, u_n)$ satisfies $\widetilde{d}_0 h_0(u_0) = u_0 - (1)$ and $\widetilde{d}_{n+1} h_{n+1} + h_n \widetilde{d}_n = \mathrm{id}$. Summing over all $G$-translates via $H_n(u_0, \dots, u_n) = \sum_{x \in G} (x, u_0, \dots, u_n)$ gives a $G$-equivariant operator satisfying $\widetilde{d}_{n+1} H_{n+1} + H_n \widetilde{d}_n = |G| \cdot \mathrm{id}$ for $n \ge 0$ and $\widetilde{d}_0 H_0(u_0) = |G| u_0 - \sum_{x \in G} (x)$, which descends to $\widetilde{C}_*(G; k)_G$ and annihilates $|G|$ on $H_n(G; k)$ for all $n \ge 1$.
+
+For (3), consider a general group extension $1 \to N \xrightarrow{\iota} E \xrightarrow{q} Q \to 1$ with quotient orbit complex $O_n(\iota; k) = k[E^{n+1} / N]$ (modding out the left diagonal action of $N$), which carries a residual left $Q$-action and satisfies $O_n(\mathrm{id}_E; k) \cong C_n(E; k)$. When $E = G_1 \times G_2$ with $\iota(x) = (x, 1)$, the endomorphism $\varphi(x, y) = (1, y)$ projects onto $\{1\} \times G_2$ and commutes with the $G_2$-action. Assuming $H_m(G_1; k) = 0$ for all $m \ge 1$, the augmented standard complex of $G_1$ is exact, and decomposing each fiber of $O_*(\iota; k)$ over fixed $G_2$-coordinates shows that $\varphi_*$ is a quasi-isomorphism on $O_*(\iota; k)$. Because $O_n(\iota; k)$ is a free $k[G_2]$-module (choosing a set-theoretic section of $G_2$, the orbits with initial $G_2$-coordinate $1$ form a $k[G_2]$-basis), building a $G_2$-equivariant chain homotopy recursively on degree (using the join homotopy between $\mathrm{id}$ and $\varphi$ in degree $0$ and lifting equivariant cycles in higher degrees) shows that the projection $O_*(\iota; k)_{G_2} = O_*(\mathrm{id}_E; k) \to O_*(\mathrm{id}_{G_2}; k)$ is a chain homotopy equivalence; thus $(\mathrm{pr}_2)_*$ is an isomorphism on $H_n(-; k)$ for all $n \ge 0$. The statement for $\mathrm{pr}_1$ follows via the swap isomorphism $G_1 \times G_2 \cong G_2 \times G_1$.
+\end{proof}
+
+The exact same equivariant orbit-chain construction yields two further corollaries needed in Section 4:
+
+\begin{corollary}[Acyclic normal subgroups and invertible-quotient coinvariants]
+Let $k$ be a commutative ring.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Let $N$ and $P$ be groups, $\alpha : P \to \mathrm{Aut}(N)$ an action, and $E = N \rtimes_\alpha P$. If $H_m(N; k) = 0$ for all $m \ge 1$, then the right projection $q : E \to P$ induces an isomorphism $q_* : H_n(E; k) \to H_n(P; k)$ for all $n \ge 0$.
+\item Let $N$ be a group, $P$ a finite group whose order $|P|$ is a unit in $k$, $\alpha : P \to \mathrm{Aut}(N)$ an action, and $E = N \rtimes_\alpha P$ with left inclusion $\iota : N \hookrightarrow E$. Then for every $n \ge 0$,
+\begin{equation}\label{eq:6}
+\iota_* : H_n(N; k)_P \xrightarrow{\;\cong\;} H_n(E; k),
+\end{equation}
+where $H_n(N; k)_P = H_n(N; k) / \mathrm{span}_k\{(\alpha(p))_*(z) - z : p \in P,\; z \in H_n(N; k)\}$. More explicitly, $\iota_* : H_n(N; k) \to H_n(E; k)$ maps the $P$-invariants $H_n(N; k)^P = \{z \in H_n(N; k) : (\alpha(p))_*(z) = z \text{ for all } p \in P\}$ isomorphically onto $H_n(E; k)$, with inverse induced by the $P$-averaging chain map.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (1), the projection $E \to E$ given by $(x, p) \mapsto (1, p)$ splits $q$ and sends $N$ to $1$. Since $H_m(N; k) = 0$ for all $m \ge 1$ and $O_n(\iota; k)$ is free over $k[P]$, an inductive $P$-equivariant homotopy retraction of $O_*(\iota; k)$ onto $O_*(\mathrm{id}_P; k)$ descends on $P$-coinvariants to a chain homotopy equivalence $O_*(\mathrm{id}_E; k) \simeq O_*(\mathrm{id}_P; k)$, so $q_*$ is an isomorphism on $H_n(-; k)$ for all $n \ge 0$.
+
+For (2), define the map $F_n : O_n(\mathrm{id}_N; k) \to O_n(\iota; k)$ induced by $\iota$ and the retraction $R_n : O_n(\iota; k) \to O_n(\mathrm{id}_N; k)$ induced by the left-coordinate map $\ell(x, p) = x$. Since $\ell(\iota(y) e) = y \ell(e)$, $R_*$ is a well-defined chain map with $R_n F_n = \mathrm{id}$, and for every $p \in P$ we have $\ell((1, p) e) = \alpha(p)(\ell(e))$, so $R_n(p \cdot c) = (\alpha(p))_\#(R_n(c))$. Moreover, $F_*$ is a chain homotopy equivalence because $O_*(\iota; k)$ retracts onto $\mathrm{im}(F_*)$ along the fiberwise contraction of $P$ (for each tuple $((x_0, p_0), \dots, (x_n, p_n))$, the standard prism homotopy drops the $P$-coordinates to $1$ while preserving left $N$-equivariance). Now define the averaging chain map $\mathrm{av}_n : O_n(\mathrm{id}_E; k) \to O_n(\iota; k)$ by $\mathrm{av}_n([v]_E) = |P|^{-1} \sum_{p \in P} p \cdot [v]_N$, which satisfies $\mathrm{pr}_n \circ \mathrm{av}_n = \mathrm{id}$ for the natural projection $\mathrm{pr}_n : O_n(\iota; k) \to O_n(\mathrm{id}_E; k)$. Setting $\Theta_n = R_n \circ \mathrm{av}_n : O_n(\mathrm{id}_E; k) \to O_n(\mathrm{id}_N; k)$, one obtains for every $z \in H_n(N; k)$ that
+
+\begin{equation}\label{eq:7}
+\Theta_*(\iota_*(z)) = |P|^{-1} \sum_{p \in P} (\alpha(p))_*(z),
+\end{equation}
+
+while for every $w \in H_n(E; k)$, the class $\mathrm{av}_*(w) \in H_n(O_*(\iota; k))$ equals $F_*(\Theta_*(w))$ because $F_* \circ R_* \simeq \mathrm{id}$, giving $\iota_*(\Theta_*(w)) = \mathrm{pr}_*(F_*(\Theta_*(w))) = \mathrm{pr}_*(\mathrm{av}_*(w)) = w$. Also $\iota_*((\alpha(p))_*(z)) = \iota_*(z)$ for all $p \in P$ by Lemma 2.4(1) applied to conjugation by $(1, p) \in E$. Hence $\iota_*$ is surjective with kernel $\{z : \sum_{p \in P} (\alpha(p))_*(z) = 0\} = \mathrm{span}_k\{(\alpha(p))_*(z) - z\}$ (since $z = |P|^{-1} \sum_p (\alpha(p))_*(z) - |P|^{-1} \sum_p ((\alpha(p))_*(z) - z)$), yielding both~\eqref{eq:6} and the isomorphism $H_n(N; k)^P \cong H_n(E; k)$.
+\end{proof}
+
+We will use Corollary 2.5(2) through the following immediate comparison principle: if $\pi : Q \to S$ is a \emph{surjective} homomorphism between finite groups, both $|S|$ and $|Q|$ are units in $k$, and $\rho : S \to \mathrm{Aut}(N)$ is any action, then the natural homomorphism $\widetilde{\pi} : N \rtimes_{\rho \circ \pi} Q \to N \rtimes_\rho S$ given by $(x, q) \mapsto (x, \pi(q))$ induces an isomorphism on $H_n(-; k)$ for every $n \ge 0$. Indeed, $\widetilde{\pi} \circ \iota_Q = \iota_S$, and surjectivity of $\pi$ forces equality of the invariant submodules $H_n(N; k)^Q = H_n(N; k)^S$ (as well as the coinvariant quotients $H_n(N; k)_Q = H_n(N; k)_S$).
+
+\section{Countable Perfect Acyclic Overgroups}
+
+In this section we prove Theorem 1.3 via an explicit countable subgroup $B_S$ of the row-bounded permutation group on $\mathbb{N} \times \mathbb{N}$, adapting the flasque suspension and mitotic/binate dissipation principle of Mather \cite{Mat71}, Baumslag, Dyer, and Heller \cite{BDH80}, de la Harpe and McDuff \cite{dHM83}, and Berrick \cite{Ber89} into a completely self-contained construction requiring neither uncountable full symmetric groups nor any external spectral sequence.
+
+\subsection{Slice endomorphisms and local conjugators on row-bounded permutations}
+
+For a permutation $g \in \mathrm{Sym}(\mathbb{N} \times \mathbb{N})$ and an integer $M \ge 0$, say that $g$ is \emph{$M$-row-bounded} if $g(k, m) = (k, m)$ for all $k \ge M$ and $m \in \mathbb{N}$. Note that if $g$ is $M$-row-bounded, then $g^{-1}$ is also $M$-row-bounded, and $g$ maps $\{0, \dots, M - 1\} \times \mathbb{N}$ bijectively onto itself (if $g(k, m) = (k', m')$ with $k < M$ and $k' \ge M$, then $g(k', m') = (k', m') = g(k, m)$, contradicting injectivity of $g$). Hence the set of all row-bounded permutations forms a subgroup
+
+\begin{equation}\label{eq:8}
+\mathrm{RB} = \bigl\{g \in \mathrm{Sym}(\mathbb{N} \times \mathbb{N}) : \exists M \in \mathbb{N},\; \forall k \ge M,\; \forall m \in \mathbb{N},\; g(k, m) = (k, m)\bigr\}
+\end{equation}
+
+of $\mathrm{Sym}(\mathbb{N} \times \mathbb{N})$, closed under multiplication (using $\max(M_1, M_2)$) and inversion.
+
+Fix the Cantor pairing bijection $\pi_{\mathbb{N}} : \mathbb{N} \times \mathbb{N} \xrightarrow{\;\cong\;} \mathbb{N}$, writing $\langle r, s \rangle = \pi_{\mathbb{N}}(r, s)$ for the column coordinate encoded as a \emph{slice index} $r \in \mathbb{N}$ and an \emph{inner coordinate} $s \in \mathbb{N}$. For every subset $I \subseteq \mathbb{N}$ and every $g \in \mathrm{Sym}(\mathbb{N} \times \mathbb{N})$, define the slice permutation $\mathcal{S}_I(g) \in \mathrm{Sym}(\mathbb{N} \times \mathbb{N})$ by
+
+\begin{equation}\label{eq:9}
+\mathcal{S}_I(g)\bigl(k, \langle r, s \rangle\bigr) = \begin{cases} \bigl(k', \langle r, s' \rangle\bigr), & r \in I, \text{ where } (k', s') = g(k, s), \\ \bigl(k, \langle r, s \rangle\bigr), & r \notin I. \end{cases}
+\end{equation}
+
+Because $\mathcal{S}_I(g)$ preserves the slice index $r$ and acts as $g$ on each slice $r \in I$ while fixing all rows $k \ge M$ whenever $g$ is $M$-row-bounded, $\mathcal{S}_I$ defines a group endomorphism of $\mathrm{RB}$ that preserves every row bound $M$. Specializing $I$ to $\{0\}$, $\{r \in \mathbb{N} : r \ge 1\}$, and $\mathbb{N}$ yields three endomorphisms
+
+\begin{equation}\label{eq:10}
+\sigma_0 = \mathcal{S}_{\{0\}}, \qquad \sigma_1 = \mathcal{S}_{\{r \ge 1\}}, \qquad \tau = \mathcal{S}_{\mathbb{N}} : \mathrm{RB} \to \mathrm{RB}.
+\end{equation}
+
+Since $\{0\}$ and $\{r \ge 1\}$ partition $\mathbb{N}$ into disjoint sets, $\sigma_0$ and $\sigma_1$ satisfy
+
+\begin{equation}\label{eq:11}
+\sigma_0(a) \sigma_1(b) = \sigma_1(b) \sigma_0(a) \quad \text{and} \quad \sigma_0(a) \sigma_1(a) = \tau(a) \qquad \text{for all } a, b \in \mathrm{RB}.
+\end{equation}
+
+Next, for every integer $M \ge 0$, we construct two explicit $(M + 2)$-row-bounded conjugators $w_M, u_M \in \mathrm{RB}$ using row $M + 1$ as a countable parking reservoir for the belt $\{0, \dots, M\} \times \mathbb{N}$:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{The zero-slice conjugator $w_M \in \mathrm{RB}$.} Fix an explicit bijection $\xi_M : (\{0, \dots, M\} \times \mathbb{N} \times \mathbb{N}) \sqcup \mathbb{N} \xrightarrow{\;\cong\;} \mathbb{N}$. Define $w_M \in \mathrm{Sym}(\mathbb{N} \times \mathbb{N})$ by setting $w_M(k, s) = (k, \langle 0, s \rangle)$ for $k < M + 1$, mapping $(M + 1, \xi_M(\mathrm{inl}(i, r, s))) \mapsto (i, \langle r + 1, s \rangle)$ and $(M + 1, \xi_M(\mathrm{inr}(m))) \mapsto (M + 1, m)$ on row $M + 1$, and setting $w_M(k, m) = (k, m)$ for all $k \ge M + 2$. Thus $w_M$ is $(M + 2)$-row-bounded.
+\item \emph{The slice-shift conjugator $u_M \in \mathrm{RB}$.} Fix an explicit bijection $\zeta_M : \mathbb{N} \times \{0, \dots, M\} \times \mathbb{N} \xrightarrow{\;\cong\;} \mathbb{N}$, and assemble a bijection $\beta_M : \{0, \dots, M + 1\} \times \mathbb{N} \xrightarrow{\;\cong\;} \mathbb{Z} \times \{0, \dots, M\} \times \mathbb{N}$ by sending $(k, \langle r, s \rangle) \mapsto (r, k, s)$ for $k < M + 1$ ($r \ge 0$) and $(M + 1, \zeta_M(t, i, s)) \mapsto (-(t + 1), i, s)$ on row $M + 1$. Define $u_M$ on $\{0, \dots, M + 1\} \times \mathbb{N}$ as $\beta_M^{-1} \circ T_M \circ \beta_M$, where $T_M(z, i, s) = (z - 1, i, s)$ decreases the $\mathbb{Z}$-slice index by $1$, and set $u_M(k, m) = (k, m)$ for all $k \ge M + 2$. Thus $u_M$ is $(M + 2)$-row-bounded, and $u_0$ has infinite order because $\beta_0(u_0^d(0, \langle 0, 0 \rangle)) = (-d, 0, 0)$ takes pairwise distinct values for all $d \ge 0$.
+\end{enumerate}
+
+\begin{lemma}[Local conjugation and single-commutator identity]
+Let $M \ge 0$ and let $g \in \mathrm{RB}$ be $(M + 1)$-row-bounded. Then:
+\begin{equation}\label{eq:12}
+w_M g w_M^{-1} = \sigma_0(g), \qquad u_M \sigma_1(g) u_M^{-1} = \tau(g),
+\end{equation}
+and consequently $g$ is a single commutator in the subgroup generated by $\{g, \sigma_1(g), w_M, u_M\}$:
+\begin{equation}\label{eq:13}
+g = \bigl[w_M^{-1} u_M w_M,\, w_M^{-1} \sigma_1(g) w_M\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $g$ fixes all points on rows $k \ge M + 1$ and maps $\{0, \dots, M\} \times \mathbb{N}$ into itself, we evaluate $w_M g w_M^{-1}$ on each $(k, m) \in \mathbb{N} \times \mathbb{N}$: if $k < M + 1$ and $m = \langle 0, s \rangle$, then $w_M^{-1}(k, m) = (k, s)$, and writing $(k', s') = g(k, s)$ (with $k' < M + 1$) gives $w_M(k', s') = (k', \langle 0, s' \rangle) = \sigma_0(g)(k, m)$; if $k < M + 1$ and $m = \langle r + 1, s \rangle$, then $w_M^{-1}(k, m)$ lies on row $M + 1$ and is fixed by $g$, so $w_M g w_M^{-1}(k, m) = (k, m) = \sigma_0(g)(k, m)$; if $k = M + 1$ or $k \ge M + 2$, then $w_M^{-1}(k, m)$ lies on row $\ge M + 1$ and is fixed by $g$, giving $(k, m) = \sigma_0(g)(k, m)$.
+
+Similarly, under $\beta_M$, $\sigma_1(g)$ acts on $(z, i, s) \in \mathbb{Z} \times \{0, \dots, M\} \times \mathbb{N}$ as $(z, g(i, s))$ for $z \ge 1$ and as the identity for $z \le 0$ (since row $M + 1$ and slice $r = 0$ are fixed), while $\tau(g)$ acts as $(z, g(i, s))$ for $z \ge 0$ and as the identity for $z < 0$. Conjugating by $T_M(z, i, s) = (z - 1, i, s)$ sends $(z, i, s) \mapsto (z + 1, i, s)$ under $T_M^{-1}$, which satisfies $z + 1 \ge 1$ if and only if $z \ge 0$, so $u_M \sigma_1(g) u_M^{-1}$ agrees with $\tau(g)$ on rows $k < M + 2$, and both fix rows $k \ge M + 2$.
+
+Finally, combining~\eqref{eq:11} and~\eqref{eq:12} gives $\sigma_0(g) = \tau(g) \sigma_1(g)^{-1} = u_M \sigma_1(g) u_M^{-1} \sigma_1(g)^{-1} = [u_M, \sigma_1(g)]$. Conjugating both sides by $w_M^{-1}$ and using $w_M^{-1} \sigma_0(g) w_M = g$ yields~\eqref{eq:13}.
+\end{proof}
+
+\subsection{The countable acyclic hull and proof of Theorem 1.3}
+
+Let $S$ be any countable group. Fix an injection $\alpha : S \hookrightarrow \mathbb{N}$ and embed $S$ into $\mathrm{Sym}(\mathbb{N})$ by letting $s \in S$ act as left multiplication $t \mapsto s t$ on $\mathrm{im}(\alpha)$ (transported along $\alpha$) and as the identity on $\mathbb{N} \setminus \mathrm{im}(\alpha)$. Placing this permutation on row $0$ and the identity on all rows $k \ge 1$ defines an injective group homomorphism $\iota_S : S \hookrightarrow \mathrm{RB}$ whose image consists of $1$-row-bounded permutations (evaluating $\iota_S(s)$ at $(0, \alpha(1_S))$ gives $(0, \alpha(s))$, certifying injectivity).
+
+Define an increasing sequence of subgroups $H_0 \le H_1 \le H_2 \le \dots$ of $\mathrm{RB}$ recursively by
+
+\begin{equation}\label{eq:14}
+H_0 = \bigl\langle \iota_S(S) \cup \{w_M : M \in \mathbb{N}\} \cup \{u_M : M \in \mathbb{N}\} \bigr\rangle, \qquad H_{t+1} = \bigl\langle H_t \cup \sigma_0(H_t) \cup \sigma_1(H_t) \bigr\rangle,
+\end{equation}
+
+and define the \emph{countable acyclic hull} of $S$ to be the directed union
+
+\begin{equation}\label{eq:15}
+B_S = \bigcup_{t=0}^\infty H_t \le \mathrm{RB}.
+\end{equation}
+
+\emph{Proof of Theorem 1.3.} Define $B_S$ as in~\eqref{eq:15}, with injective homomorphism $j : S \hookrightarrow B_S$ induced by $\iota_S$ (since $\iota_S(S) \subseteq H_0 \subseteq B_S$). By induction on $t$, every $H_t$ is countable (the subgroup generated by a countable set is countable), so $B_S$ is a countable union of countable sets and hence countable. Since $u_0 \in H_0 \subseteq B_S$ has infinite order, $B_S$ is infinite. By~\eqref{eq:14}, if $b \in H_t$, then $\sigma_0(b), \sigma_1(b) \in H_{t+1} \subseteq B_S$, and hence $\tau(b) = \sigma_0(b) \sigma_1(b) \in B_S$; therefore $\sigma_0$, $\sigma_1$, and $\tau$ restrict to group endomorphisms of $B_S$, and by~\eqref{eq:11} the map
+
+\begin{equation}\label{eq:16}
+\mu : B_S \times B_S \to B_S, \qquad \mu(a, b) = \sigma_0(a) \sigma_1(b),
+\end{equation}
+
+is a group homomorphism satisfying $\mu \circ \mathrm{in}_1 = \sigma_0$, $\mu \circ \mathrm{in}_2 = \sigma_1$, and $\mu \circ \Delta_{B_S} = \tau$, where $\mathrm{in}_1(b) = (b, 1)$, $\mathrm{in}_2(b) = (1, b)$, and $\Delta_{B_S}(b) = (b, b)$. For every $b \in B_S$, choosing $M \ge 0$ such that $b$ is $M$-row-bounded (hence $(M + 1)$-row-bounded) and noting that $w_M, u_M, \sigma_1(b) \in B_S$, the identity~\eqref{eq:13} of Lemma 3.1 expresses $b$ as a single commutator $x y x^{-1} y^{-1}$ with $x = w_M^{-1} u_M w_M \in B_S$ and $y = w_M^{-1} \sigma_1(b) w_M \in B_S$. In particular, $B_S = [B_S, B_S]$ is perfect.
+
+It remains to prove $H_n(B_S; \mathbb{Z}) = 0$ for all $n \ge 1$ by strong induction on $n \ge 1$. Fix $n \ge 1$ and assume $H_m(B_S; \mathbb{Z}) = 0$ for all $1 \le m < n$. We first observe that for any group $B$ satisfying $H_m(B; \mathbb{Z}) = 0$ for all $1 \le m < n$ and every $z \in H_n(B; \mathbb{Z})$,
+
+\begin{equation}\label{eq:17}
+(\Delta_B)_*(z) = (\mathrm{in}_1)_*(z) + (\mathrm{in}_2)_*(z) \qquad \text{in } H_n(B \times B; \mathbb{Z}).
+\end{equation}
+
+Indeed, put $v = (\Delta_B)_*(z) - (\mathrm{in}_1)_*(z) - (\mathrm{in}_2)_*(z) \in H_n(B \times B; \mathbb{Z})$. Since $\mathrm{pr}_1 \circ \Delta_B = \mathrm{id}_B$, $\mathrm{pr}_1 \circ \mathrm{in}_1 = \mathrm{id}_B$, and $\mathrm{pr}_1 \circ \mathrm{in}_2 = 1$ (which induces $0$ on $H_n$ for $n \ge 1$), we have $(\mathrm{pr}_1)_*(v) = z - z - 0 = 0$, and symmetrically $(\mathrm{pr}_2)_*(v) = 0$. Comparing $B \times B$ with $B$ via the first-factor orbit complex of Lemma 2.4(3) truncated at degree $n$ (using exactness of the augmented standard complex of the first factor $B$ in degrees $1 \le m < n$, only degree-$0$ and degree-$n$ contributions survive: in degree $n$, any class in $\ker((\mathrm{pr}_2)_*)$ lies in $(\mathrm{in}_1)_*(H_n(B; \mathbb{Z}))$), we get $v = (\mathrm{in}_1)_*(y)$ for some $y \in H_n(B; \mathbb{Z})$; applying $(\mathrm{pr}_1)_*$ yields $y = (\mathrm{pr}_1)_*(v) = 0$, hence $v = 0$, proving~\eqref{eq:17}.
+
+Now take any $z \in H_n(B_S; \mathbb{Z})$. Applying $\mu_*$ from~\eqref{eq:16} to~\eqref{eq:17} gives
+
+\begin{equation}\label{eq:18}
+\tau_*(z) = (\sigma_0)_*(z) + (\sigma_1)_*(z) \qquad \text{in } H_n(B_S; \mathbb{Z}).
+\end{equation}
+
+Represent $z$ by an inhomogeneous cycle $c \in C_n(B_S; \mathbb{Z})$. Because $c$ has finite support in $B_S^n$, only finitely many elements $b_1, \dots, b_r \in B_S$ appear as coordinates of tuples in $\mathrm{supp}(c)$. Choosing $M_i \ge 0$ such that $b_i$ is $M_i$-row-bounded and putting $M = \max(M_1, \dots, M_r)$ (with $M = 0$ if $r = 0$), every $b_i$ is $(M + 1)$-row-bounded. By~\eqref{eq:12} of Lemma 3.1, $\sigma_0(b_i) = c_{w_M}(b_i)$ and $\tau(b_i) = c_{u_M}(\sigma_1(b_i))$ for every $1 \le i \le r$. Hence on the chain $c$ itself we have the pointwise equalities $(\sigma_0)_\#(c) = (c_{w_M})_\#(c)$ and $\tau_\#(c) = (c_{u_M})_\#((\sigma_1)_\#(c))$. Passing to homology and applying conjugation invariance (Lemma 2.4(1)) with $w_M, u_M \in B_S$ yields
+
+\begin{equation}\label{eq:19}
+(\sigma_0)_*(z) = (c_{w_M})_*(z) = z, \qquad \tau_*(z) = (c_{u_M})_*\bigl((\sigma_1)_*(z)\bigr) = (\sigma_1)_*(z).
+\end{equation}
+
+Substituting~\eqref{eq:19} into~\eqref{eq:18} yields $(\sigma_1)_*(z) = z + (\sigma_1)_*(z)$, and canceling $(\sigma_1)_*(z)$ gives $z = 0$. Therefore $H_n(B_S; \mathbb{Z}) = 0$ for every $n \ge 1$.
+\section{The Coprime Split-Amalgamation Machine}
+
+In this section we construct the amalgamated free product $M = L *_S R$ from first principles with certified injectivity of its factor embeddings and its Bass--Serre short exact sequence of coset permutation modules (Serre \cite{Ser80}, Chapter I; Brown \cite{Bro82}, Chapter II.7), establish Shapiro's lemma and the split-acyclic Mayer--Vietoris reduction, and prove Theorem 1.4.
+
+\subsection{Amalgamated free products, Bass--Serre exactness, and Shapiro's lemma}
+
+Let $S$, $L$, and $R$ be groups with injective group homomorphisms $i_L : S \hookrightarrow L$ and $i_R : S \hookrightarrow R$. Define $L *_S R$ as the quotient of finite formal words in the disjoint-union alphabet $L \sqcup R$ by associative concatenation, unit laws, multiplication within $L$ and within $R$, and the amalgamation relation $i_L(s) \sim i_R(s)$ for all $s \in S$, yielding canonical homomorphisms $j_L : L \to L *_S R$ and $j_R : R \to L *_S R$ with $j_L \circ i_L = j_R \circ i_R$ and the universal property that any pair of homomorphisms $\varphi_L : L \to \Gamma$ and $\varphi_R : R \to \Gamma$ satisfying $\varphi_L \circ i_L = \varphi_R \circ i_R$ factors uniquely through $L *_S R$. Define also $j_S = j_L \circ i_L = j_R \circ i_R : S \to L *_S R$.
+
+\begin{proposition}[Normal forms, injectivity, and Bass--Serre coset exact sequence]
+Let $i_L : S \hookrightarrow L$ and $i_R : S \hookrightarrow R$ be injective group homomorphisms and put $M = L *_S R$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Choose right-coset transversals $T_L \subseteq L$ for $i_L(S) \backslash L$ and $T_R \subseteq R$ for $i_R(S) \backslash R$ containing $1_L$ and $1_R$. Every element $m \in M$ has a unique reduced normal form $m = j_S(s) \cdot w_1 \dots w_\ell$, where $s \in S$, $\ell \ge 0$, and $w_1, \dots, w_\ell$ alternate strictly between $j_L(T_L \setminus \{1_L\})$ and $j_R(T_R \setminus \{1_R\})$. In particular, $j_L$, $j_R$, and $j_S$ are injective, and if $L$ and $R$ are countable then $M$ is countable.
+\item For every commutative ring $k$, the sequence of left $k[M]$-modules
+\begin{equation}\label{eq:20}
+0 \to k[M / j_S(S)] \xrightarrow{\;f_{12}\;} k[M / j_L(L)] \oplus k[M / j_R(R)] \xrightarrow{\;g_{23}\;} k \to 0,
+\end{equation}
+defined on basis cosets by $f_{12}(m j_S(S)) = (m j_L(L),\allowbreak -m j_R(R))$ and $g_{23}(m_1 j_L(L),\allowbreak m_2 j_R(R)) = 1 + 1$ (summing coefficients in each summand to the trivial $k[M]$-module $k$), is short exact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Statement (1) is van der Waerden's classical action argument (Serre \cite{Ser80}, Section I.1.2): let $\Omega$ be the set of all pairs $(s, (w_1, \dots, w_\ell))$ where $s \in S$ and $(w_1, \dots, w_\ell)$ is a strictly alternating tuple of elements from $T_L^* = T_L \setminus \{1_L\}$ and $T_R^* = T_R \setminus \{1_R\}$. Left multiplication by $L$ is defined on $\Omega$ by writing $x \cdot i_L(s) = i_L(s') t$ with $s' \in S$ and $t \in T_L$ (when $w_1 \notin T_L^*$, prepending $t$ if $t \ne 1_L$) or $x \cdot i_L(s) w_1 = i_L(s') t$ with $t \in T_L$ (when $w_1 \in T_L^*$, deleting $w_1$ if $t = 1_L$ or replacing $w_1$ by $t$ if $t \ne 1_L$); this defines a homomorphism $L \to \mathrm{Sym}(\Omega)$, and symmetrically $R \to \mathrm{Sym}(\Omega)$, agreeing on $S$ because $i_L(s_0) \cdot (s, w) = (s_0 s, w) = i_R(s_0) \cdot (s, w)$. The induced action of $M$ on $\Omega$ sends the basepoint $(1_S, ())$ under $j_S(s) w_1 \dots w_\ell$ to $(s, (w_1, \dots, w_\ell))$, yielding existence and uniqueness of normal forms and injectivity of $j_L$, $j_R$, and $j_S$. Countability follows because $M$ is a quotient of finite words in the countable set $L \sqcup R$.
+
+For (2), $f_{12}$ and $g_{23}$ are manifestly $k[M]$-equivariant, $g_{23} \circ f_{12} = 0$, and $g_{23}$ is surjective since $g_{23}(1 \cdot j_L(L), 0) = 1$. Consider the Bass--Serre bipartite graph $\mathcal{T}$ with vertex set $V = (M / j_L(L)) \sqcup (M / j_R(R))$ and edge set $E = M / j_S(S)$, where the edge $e = m j_S(S)$ connects $m j_L(L)$ and $m j_R(R)$. Using the left-handed normal form $m = v_\ell \dots v_1 j_S(s)$ (obtained by inversion from (1)), each coset in $M / j_S(S)$ corresponds uniquely to a non-empty alternating string ending in $T_L^*$ or $T_R^*$ (plus the trivial coset $j_S(S)$), while cosets in $M / j_L(L)$ correspond uniquely to alternating strings ending in $T_R^*$ (including the empty string for $j_L(L)$) and cosets in $M / j_R(R)$ to alternating strings ending in $T_L^*$ (including the empty string for $j_R(R)$). Assign each non-basepoint vertex $v$ of word length $\ell \ge 1$ its unique parent edge $e(v) \in E$ pointing toward the preceding vertex of length $\ell - 1$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $c = \sum_{e \in E} \lambda_e e \in \ker(f_{12})$ were nonzero, pick $e_0$ in the support of $c$ whose farther endpoint $v_0 \in V$ has maximum word length $\ell$; no other edge in the support of $c$ can be incident to $v_0$ (any other incident edge leads to a child of $v_0$ of length $\ell + 1$), forcing $\lambda_{e_0} = 0$, a contradiction. Thus $f_{12}$ is injective.
+\item Every element of $\ker(g_{23})$ is a $k$-linear combination of differences $(v) - (1 \cdot j_L(L))$ for vertices $v \in V$. By induction on the word length $\ell$ of $v$, traversing the parent edge $e(v)$ alters $v$ to its parent vertex modulo $\mathrm{im}(f_{12})$, and for $\ell = 0$ we have $(0, 1 \cdot j_R(R)) - (1 \cdot j_L(L), 0) = -f_{12}(1 \cdot j_S(S)) \in \mathrm{im}(f_{12})$. Thus $\ker(g_{23}) = \mathrm{im}(f_{12})$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Shapiro's lemma for coset permutation modules]
+Let $\iota : H \hookrightarrow G$ be an injective group homomorphism and $k$ a commutative ring. Let $\eta : k \to k[G / \iota(H)]$ be the $H$-equivariant map sending $a \in k$ to $a \cdot (1_G \iota(H))$. Then for every $n \ge 0$, the induced homomorphism $(\iota, \eta)_* : H_n(H; k) \to H_n(G; k[G / \iota(H)])$ is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+Identify the inhomogeneous chain module $C_n(G; k[G / \iota(H)])$ with the homogeneous orbit module $O_n(\iota; k) = k[G^{n+1} / H]$ (where $H$ acts on the left by $h \cdot (u_0, \dots, u_n) = (\iota(h) u_0, \dots, \iota(h) u_n)$) via the $k$-linear isomorphism sending $(g_0, \dots, g_{n-1}) \otimes (m \iota(H))$ to $[m^{-1} g_0^{-1} \dots g_{n-1}^{-1}, \dots, m^{-1} g_0^{-1}, m^{-1}]_H$ (or equivalently, with left action $g \cdot (m \iota(H)) = (g m) \iota(H)$ and differential formula $d_n(g \otimes v) = (g_1, \dots, g_n) \otimes (g_0^{-1} \cdot v) + \sum_j (-1)^{j+1} c_j(g) \otimes v$, sending $(g_0, \dots, g_{n-1}) \otimes (m \iota(H))$ to $[m^{-1}, m^{-1} g_0, m^{-1} g_0 g_1, \dots, m^{-1} g_0 \dots g_{n-1}]_H$, which intertwines the differentials identically). Under this identification, $(\iota, \eta)_\#$ becomes the inclusion $F_n : O_n(\mathrm{id}_H; k) \to O_n(\iota; k)$ induced by $\iota : H \hookrightarrow G$. Choose a retraction $\sigma : G \to H$ of the left $H$-action on $G$ (pick a right-coset representative $r(C) \in C$ for each $C \in \iota(H) \backslash G$ with $r(\iota(H)) = 1_G$, so every $g \in G$ writes uniquely as $g = \iota(\sigma(g)) r(\iota(H) g)$ with $\sigma(\iota(h) g) = h \sigma(g)$ and $\sigma(\iota(h)) = h$). Then $R_n([u_0, \dots, u_n]_H) = [\sigma(u_0), \dots, \sigma(u_n)]_H$ is a well-defined chain map $O_n(\iota; k) \to O_n(\mathrm{id}_H; k)$ satisfying $R_n \circ F_n = \mathrm{id}$, while the standard join prism $s_n([u_0, \dots, u_n]_H) = \sum_{p=0}^n (-1)^p [u_0, \dots, u_p, \iota(\sigma(u_p)), \dots, \iota(\sigma(u_n))]_H$ is well-defined because $\sigma(\iota(h) u) = h \sigma(u)$ and provides a chain homotopy $F_* \circ R_* \simeq \mathrm{id}$. Therefore $(\iota, \eta)_*$ is an isomorphism on $H_n$ for every $n \ge 0$.
+\end{proof}
+
+\begin{corollary}[Split-acyclic amalgamation homology isomorphism]
+Let $i_L : S \hookrightarrow L$ and $i_R : S \hookrightarrow R$ be injective group homomorphisms such that $i_L$ admits a retraction $r : L \to S$ with $r \circ i_L = \mathrm{id}_S$, and let $k$ be a commutative ring such that $H_n(R; k) = 0$ for all $n \ge 1$. Put $M = L *_S R$. Then the left inclusion $j_L : L \hookrightarrow M$ induces a short exact sequence
+\begin{equation}\label{eq:21}
+0 \to H_n(S; k) \xrightarrow{\;(i_L)_*\;} H_n(L; k) \xrightarrow{\;(j_L)_*\;} H_n(M; k) \to 0
+\end{equation}
+for every $n \ge 1$. In particular:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item If $(i_L)_* : H_n(S; k) \to H_n(L; k)$ is an isomorphism for all $n \ge 1$, then $H_n(M; k) = 0$ for all $n \ge 1$.
+\item If $H_n(S; k) = 0$ for all $n \ge 1$, then $(j_L)_* : H_n(L; k) \to H_n(M; k)$ is an isomorphism for all $n \ge 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Consider the long exact sequence in group homology attached to the Bass--Serre short exact sequence~\eqref{eq:20} of $k[M]$-modules (Proposition 4.1(2)). Using Shapiro's lemma (Lemma 4.2) to identify $H_m(M; k[M / j_S(S)]) \cong H_m(S; k)$, $H_m(M; k[M / j_L(L)]) \cong H_m(L; k)$, and $H_m(M; k[M / j_R(R)]) \cong H_m(R; k)$, the induced maps on the first summand and augmentation identify by functoriality with $(i_L)_* : H_m(S; k) \to H_m(L; k)$ and $(j_L)_* : H_m(L; k) \to H_m(M; k)$. Because $r \circ i_L = \mathrm{id}_S$, the map $(i_L)_* : H_m(S; k) \to H_m(L; k)$ is injective for \emph{every} $m \ge 0$ (including $m = 0$, where it is $\mathrm{id}_k$). Therefore the map $(f_{12})_* : H_m(S; k) \to H_m(L; k) \oplus H_m(R; k)$ is injective for every $m \ge 0$, so every connecting homomorphism $\delta_{n} : H_n(M; k) \to H_{n-1}(S; k)$ ($n \ge 1$) vanishes. Since $H_n(R; k) = 0$ for all $n \ge 1$, the exact piece in degree $n \ge 1$ collapses to~\eqref{eq:21}, from which (1) and (2) are immediate.
+\end{proof}
+
+\subsection{Proof of Theorem 1.4}
+
+\emph{Proof of Theorem 1.4.} Let $N$, $S$, and $Q$ be finite groups with $\gcd(|N|, |S|) = \gcd(|N|, |Q|) = 1$, and let $\rho : S \to \mathrm{Aut}(N)$ be an action. By Theorem 1.3, choose a countable infinite perfect $\mathbb{Z}$-acyclic group $B_S$ with an injective homomorphism $i_R : S \hookrightarrow B_S$. Put $L = N \rtimes_\rho S$, let $i_L : S \hookrightarrow L$ be the right-factor inclusion $s \mapsto (1, s)$ (which admits the retraction $r : L \to S$ given by $r(x, s) = s$), and set $M = L *_S B_S$ and $K = M \times Q$. By Proposition 4.1(1), $j_L : L \hookrightarrow M$ and $j_R : B_S \hookrightarrow M$ are injective and $M$ is countable. Since $B_S$ is infinite and $Q$ is finite (and nonempty), $K = M \times Q$ is countable and infinite.
+
+\begin{proof}[Proof of (1) (Perfection)]
+Assume $Q = [Q, Q]$ and $N$ is generated by $\{y^{-1} \rho(s)(y) : y \in N,\; s \in S\}$. First we check $M = [M, M]$. Since $M$ is generated by $j_L(L) \cup j_R(B_S)$, it suffices to show $j_R(B_S) \subseteq [M, M]$ and $j_L(L) \subseteq [M, M]$. Because $B_S = [B_S, B_S]$, we have $j_R(B_S) = j_R([B_S, B_S]) \subseteq [M, M]$. In particular, for every $s \in S$, $j_L(1, s) = j_R(i_R(s)) \in [M, M]$. Moreover, in $L = N \rtimes_\rho S$ we have $(y^{-1}, 1)(1, s)(y^{-1}, 1)^{-1}(1, s)^{-1} = (y^{-1} \rho(s)(y), 1)$, so for all $y \in N$ and $s \in S$,
+
+\begin{equation}\label{eq:22}
+j_L(y^{-1} \rho(s)(y), 1) = \bigl[j_L(y^{-1}, 1),\, j_R(i_R(s))\bigr] \in [M, M].
+\end{equation}
+
+Since these elements generate $N$, $j_L(x, 1) \in [M, M]$ for every $x \in N$, and therefore $j_L(x, s) = j_L(x, 1) j_L(1, s) \in [M, M]$ for every $(x, s) \in L$. Thus $M$ is perfect. Since $Q$ is also perfect and $[m_1, m_2] \times [q_1, q_2] = [(m_1, q_1), (m_2, q_2)]$, it follows that $K = M \times Q$ is perfect.
+
+\end{proof}
+
+\begin{proof}[Proof of (2) (Twisted diagonal homology and cohomology equivalence)]
+Let $\pi : Q \to S$ be surjective and set $G_\pi = N \rtimes_{\rho \circ \pi} Q$. Define $\widetilde{\pi} : G_\pi \to L$ by $\widetilde{\pi}(x, q) = (x, \pi(q))$; this is a group homomorphism because
+
+\[
+\widetilde{\pi}\bigl((x_1, q_1)(x_2, q_2)\bigr) = \bigl(x_1 \rho(\pi(q_1))(x_2),\, \pi(q_1) \pi(q_2)\bigr) = (x_1, \pi(q_1))(x_2, \pi(q_2)).
+\]
+
+Hence $f_\pi : G_\pi \to K = M \times Q$ defined by $f_\pi(x, q) = (j_L(\widetilde{\pi}(x, q)), q)$ is a group homomorphism. For injectivity, if $f_\pi(x, q) = (1_M, 1_Q)$, then $q = 1_Q$, so $j_L(x, 1_S) = 1_M$; by injectivity of $j_L$ (Proposition 4.1(1)), $(x, 1_S) = (1_N, 1_S)$, hence $x = 1_N$.
+
+Put $m_1 = |N| \ge 1$ and $m_2 = |S| |Q| \ge 1$. Since $\gcd(|N|, |S|) = \gcd(|N|, |Q|) = 1$, we have $\gcd(m_1, m_2) = 1$. Also, since $B_S$ is $\mathbb{Z}$-acyclic, Proposition 2.2 (applied to $1 \to B_S$) yields $H_n(B_S; k) = 0$ for \emph{every} commutative ring $k$ and all $n \ge 1$.
+
+\emph{Step A: Localization at $k_1 = \mathbb{Z}[1/m_1]$.} Since $|N| = m_1$ is a unit in $k_1$, Lemma 2.4(2) gives $H_n(N; k_1) = 0$ for all $n \ge 1$. By Corollary 2.5(1) applied to $L = N \rtimes_\rho S$ and to $G_\pi = N \rtimes_{\rho \circ \pi} Q$, the right projections $r : L \to S$ and $q_\pi : G_\pi \to Q$ induce isomorphisms on $H_n(-; k_1)$ for all $n \ge 0$. Because $r \circ i_L = \mathrm{id}_S$, it follows that $(i_L)_* : H_n(S; k_1) \to H_n(L; k_1)$ is an isomorphism for all $n \ge 1$. Since $H_n(B_S; k_1) = 0$ for all $n \ge 1$, Corollary 4.3(1) yields $H_n(M; k_1) = 0$ for all $n \ge 1$. By Lemma 2.4(3), the second projection $\mathrm{pr}_2 : K = M \times Q \to Q$ induces an isomorphism on $H_n(-; k_1)$ for all $n \ge 0$. Since $\mathrm{pr}_2 \circ f_\pi = q_\pi$ and both $(\mathrm{pr}_2)_*$ and $(q_\pi)_*$ are isomorphisms on $H_n(-; k_1)$, $(f_\pi)_* : H_n(G_\pi; k_1) \to H_n(K; k_1)$ is an isomorphism for all $n \ge 0$.
+
+\emph{Step B: Localization at $k_2 = \mathbb{Z}[1/m_2]$.} Both $|S|$ and $|Q|$ divide $m_2$ and are therefore units in $k_2$. By Lemma 2.4(2), $H_n(S; k_2) = 0$ and $H_n(Q; k_2) = 0$ for all $n \ge 1$. Consequently:
+
+\begin{itemize}[leftmargin=1.8em]
+\item By Lemma 2.4(3), the first projection $\mathrm{pr}_1 : K = M \times Q \to M$ induces an isomorphism on $H_n(-; k_2)$ for all $n \ge 0$.
+\item Since $H_n(S; k_2) = 0$ and $H_n(B_S; k_2) = 0$ for all $n \ge 1$, Corollary 4.3(2) shows that $(j_L)_* : H_n(L; k_2) \to H_n(M; k_2)$ is an isomorphism for all $n \ge 0$.
+\item By Corollary 2.5(2) applied to $G_\pi = N \rtimes_{\rho \circ \pi} Q$ and $L = N \rtimes_\rho S$, the left inclusions $\iota_Q : N \hookrightarrow G_\pi$ and $\iota_S : N \hookrightarrow L$ identify $H_n(G_\pi; k_2)$ with $H_n(N; k_2)^Q$ and $H_n(L; k_2)$ with $H_n(N; k_2)^S$. Because $\pi : Q \to S$ is \emph{surjective}, an element of $H_n(N; k_2)$ is fixed by $(\rho(\pi(q)))_*$ for all $q \in Q$ if and only if it is fixed by $(\rho(s))_*$ for all $s \in S$; thus $H_n(N; k_2)^Q = H_n(N; k_2)^S$, and since $\widetilde{\pi} \circ \iota_Q = \iota_S$, the map $(\widetilde{\pi})_* : H_n(G_\pi; k_2) \to H_n(L; k_2)$ is an isomorphism for all $n \ge 0$.
+\end{itemize}
+
+Because $\mathrm{pr}_1 \circ f_\pi = j_L \circ \widetilde{\pi}$, it follows that $(f_\pi)_* : H_n(G_\pi; k_2) \to H_n(K; k_2)$ is an isomorphism for all $n \ge 0$.
+
+\emph{Step C: Integral gluing and cohomology upgrade.} Since $\gcd(m_1, m_2) = 1$, Lemma 2.3 combines Steps A and B to conclude that $f_\pi$ is an integral homology equivalence. Theorem 1.2 then implies that $f_\pi$ is also an integral cohomology equivalence.
+\end{proof}
+
+\begin{remark}[Finitely presented upgrade via Baumslag--Dyer--Miller \cite{BDM83}]
+Every finite group $S$ has a finite presentation and therefore embeds into a \emph{finitely presented} infinite $\mathbb{Z}$-acyclic (in fact perfect) group $B_S^{\mathrm{fp}}$ by Baumslag, Dyer, and Miller \cite{BDM83}. Because the proof of Theorem 1.4 uses of $B_S$ only that it is a countable infinite perfect $\mathbb{Z}$-acyclic group receiving an injective homomorphism $S \hookrightarrow B_S$, replacing $B_S$ by $B_S^{\mathrm{fp}}$ produces a \emph{finitely presented} infinite group $K = ((N \rtimes_\rho S) *_S B_S^{\mathrm{fp}}) \times Q$ (since $N \rtimes_\rho S$, $S$, and $Q$ are finite), and makes $K_{24}$ in Theorem 1.5 and the perfect groups $K_r$ and $K$ in Theorem 1.7 and Corollary 1.8 finitely presented as well. Notice also that setting $N = 1$ in Theorem 1.4 already embeds any finite group $Q$ into $B_1 \times Q$ as an integral homology and cohomology equivalence, addressing the single-subgroup cohomology question of Todd Leason; Theorem 1.5 and Corollary 1.8 achieve this simultaneously for two non-isomorphic finite subgroups (and even perfect subgroups) inside a single infinite group.
+\end{remark}
+
+\section{The Order-24 Witness and Exact All-Degree Integral Homology}
+
+We now instantiate Theorem 1.4 to prove Theorem 1.5 and Corollary 1.6. Write $C_m$ multiplicatively for the cyclic group of order $m$ with generator $t_m$ (identified additively with $\mathbb{Z}/m\mathbb{Z}$).
+
+\subsection{The groups $G = \mathrm{Dic}_3 \times C_2$ and $H = S_3 \times C_4$ inside $K_{24}$}
+
+Take $N = C_3 = \langle t_3 \rangle$, $S = C_2 = \langle t_2 \rangle$, and $Q = C_4 \times C_2 = \langle t_4 \rangle \times \langle u_2 \rangle$, with orders $|N| = 3$, $|S| = 2$, and $|Q| = 8$, so $\gcd(3, 2) = \gcd(3, 8) = 1$. Let $\rho : C_2 \to \mathrm{Aut}(C_3)$ be the inversion action $\rho(t_2)(x) = x^{-1}$, so $N \rtimes_\rho S \cong S_3$, and form the countable infinite group
+
+\begin{equation}\label{eq:23}
+K_{24} = \bigl(S_3 *_{C_2} B_{C_2}\bigr) \times (C_4 \times C_2)
+\end{equation}
+
+given by Theorem 1.4. Define two surjective homomorphisms $\pi_a, \pi_b : C_4 \times C_2 \to C_2$ by
+
+\begin{equation}\label{eq:24}
+\pi_a(t_4^i, u_2^j) = t_2^{i \bmod 2}, \qquad \pi_b(t_4^i, u_2^j) = t_2^j.
+\end{equation}
+
+Both $\pi_a$ and $\pi_b$ are well-defined surjective group homomorphisms (since $2 \mid 4$, with $\pi_a(t_4, 1) = t_2$ and $\pi_b(1, u_2) = t_2$). Put $G = C_3 \rtimes_{\rho \circ \pi_a} (C_4 \times C_2) \cong \mathrm{Dic}_3 \times C_2$ and $H = C_3 \rtimes_{\rho \circ \pi_b} (C_4 \times C_2) \cong S_3 \times C_4$. Both have order $3 \cdot 8 = 24$, and Theorem 1.4(2) supplies injective homomorphisms $f = f_{\pi_a} : G \hookrightarrow K_{24}$ and $g = f_{\pi_b} : H \hookrightarrow K_{24}$ that are both integral homology equivalences and integral cohomology equivalences.
+
+\begin{lemma}[Centers of $G$ and $H$]
+We have $Z(G) \cong C_2 \times C_2$ and $Z(H) \cong C_4$; in particular, $G \not\cong H$.
+\end{lemma}
+
+\begin{proof}
+In any semidirect product $C_3 \rtimes_{\rho \circ \pi} Q$ with $Q$ abelian and $\pi : Q \to C_2$ surjective, an element $(x, q)$ commutes with $(y, q')$ if and only if $x \cdot (\rho(\pi(q))(y)) = y \cdot (\rho(\pi(q'))(x))$. Choosing $q'$ with $\pi(q') = t_2$ and $y = 1$ gives $x = x^{-1}$, hence $x = 1$ (as $x^2 = 1$ and $x^3 = 1$ in $C_3$); then choosing $y = t_3$ gives $\rho(\pi(q))(t_3) = t_3$, hence $\pi(q) = 1$ (since $t_3^{-1} = t_3^2 \ne t_3$). Conversely, every $(1, q)$ with $q \in \ker(\pi)$ is central. Therefore $Z(C_3 \rtimes_{\rho \circ \pi} Q) = \{1\} \times \ker(\pi) \cong \ker(\pi)$. For $\pi_a$, $\ker(\pi_a) = \langle t_4^2 \rangle \times \langle u_2 \rangle \cong C_2 \times C_2$; for $\pi_b$, $\ker(\pi_b) = \langle t_4 \rangle \times \{1\} \cong C_4$. Because $C_2 \times C_2$ has exponent $2$ whereas $C_4$ contains an element of order $4$, $Z(G) \not\cong Z(H)$, and hence $G \not\cong H$.
+\end{proof}
+
+\subsection{Free-resolution computation of $H_n(K_{24}; \mathbb{Z})$ in all degrees}
+
+Since $g : H \hookrightarrow K_{24}$ is an integral homology equivalence, $H_n(K_{24}; \mathbb{Z}) \cong H_n(H; \mathbb{Z})$ for every $n \ge 0$, with $H_0(K_{24}; \mathbb{Z}) \cong \mathbb{Z}$. For any group $\Gamma$ and any free $\mathbb{Z}[\Gamma]$-resolution $(F_*, \partial_*, \varepsilon)$ of $\mathbb{Z}$, the fundamental lemma of homological algebra constructs mutually homotopy-inverse $\Gamma$-equivariant chain maps between $F_*$ and the homogeneous standard resolution $\widetilde{C}_*(\Gamma; \mathbb{Z})$, inducing an isomorphism $H_n(\Gamma; \mathbb{Z}) \cong H_n((F_*)_\Gamma)$ for all $n \ge 0$ (Brown \cite{Bro82}, Chapter I.7).
+
+For a cyclic group $C_m = \langle t \rangle$ of order $m \ge 1$, the standard $2$-periodic free $\mathbb{Z}[C_m]$-resolution has $P_r(m) = \mathbb{Z}[C_m]$ for all $r \ge 0$, augmentation $\varepsilon(t^i) = 1$, and differentials $\partial_r(1) = t - 1$ for $r$ even and $\partial_r(1) = N_m = \sum_{i=0}^{m-1} t^i$ for $r$ odd, with explicit $\mathbb{Z}$-linear contracting homotopy $h_r(t^i) = \sum_{0 \le j < i} t^j$ for $r$ even and $h_r(t^i) = \delta_{i, m-1} \cdot 1$ for $r$ odd (Brown \cite{Bro82}, Chapter II.3).
+
+\begin{lemma}[Integral homology of $Q = C_4 \times C_2$]
+For every $n \ge 1$,
+\begin{equation}\label{eq:25}
+H_n(C_4 \times C_2; \mathbb{Z}) \cong \begin{cases} (\mathbb{Z}/2\mathbb{Z})^m, & n = 2m \text{ with } m \ge 1, \\ \mathbb{Z}/4\mathbb{Z} \times (\mathbb{Z}/2\mathbb{Z})^{m+1}, & n = 2m + 1 \text{ with } m \ge 0. \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the tensor-product free $\mathbb{Z}[Q]$-resolution $F_n = \bigoplus_{p+q=n} P_p(4) \otimes_{\mathbb{Z}} P_q(2)$ with total differential $\partial(e_{p, q}) = (\partial_p^{(4)} \otimes 1)(e_{p, q}) + (-1)^p (1 \otimes \partial_q^{(2)})(e_{p, q})$ and contracting homotopy $h_{\mathrm{tot}}(e_{p, q}) = (h_p^{(4)} \otimes 1)(e_{p, q}) + \delta_{p, 0} (\varepsilon^{(4)} \otimes h_q^{(2)})(e_{p, q})$, where $\delta_{p, 0}$ is $1$ if $p = 0$ and $0$ if $p \ge 1$. Passing to $Q$-coinvariants yields the free $\mathbb{Z}$-module $\overline{F}_n = \bigoplus_{p+q=n} \mathbb{Z} \bar{e}_{p, q}$ with differential (for $p + q = r + 1$)
+
+\begin{equation}\label{eq:26}
+\overline{\partial}_r(\bar{e}_{p, q}) = \eta(p)\, 4\, \bar{e}_{p-1, q} + (-1)^p\, \eta(q)\, 2\, \bar{e}_{p, q-1}, \qquad \eta(s) = \begin{cases} 1, & s \ge 2 \text{ even}, \\ 0, & \text{otherwise}. \end{cases}
+\end{equation}
+
+Using~\eqref{eq:26}, for $n = 2m$ ($m \ge 1$), write $m = \ell + 1$ ($\ell \ge 0$). Every basis element $\bar{e}_{2j+1, 2(\ell - j)+1}$ ($0 \le j \le \ell$) lies in $\ker(\overline{\partial}_{2\ell+1})$ because both indices are odd, while on the even-even basis elements $\bar{e}_{2a, 2(\ell+1-a)}$ ($0 \le a \le \ell + 1$), the condition $\overline{\partial}_{2\ell+1}(\sum_{a=0}^{\ell+1} \lambda_a \bar{e}_{2a, 2(\ell+1-a)}) = 0$ forces $2 \lambda_0 = 0$ (from $\bar{e}_{0, 2\ell+1}$) and $4 \lambda_a + 2 \lambda_{a-1} = 0$ (from $\bar{e}_{2a-1, 2(\ell+1-a)}$ for $1 \le a \le \ell + 1$), hence inductively $\lambda_0 = \lambda_1 = \dots = \lambda_{\ell+1} = 0$. Meanwhile, $\overline{\partial}_{2\ell+2}(\bar{e}_{2j+2, 2(\ell-j)+1}) = 4 \bar{e}_{2j+1, 2(\ell-j)+1}$ and $\overline{\partial}_{2\ell+2}(\bar{e}_{2j+1, 2(\ell-j)+2}) = -2 \bar{e}_{2j+1, 2(\ell-j)+1}$, so $\mathrm{im}(\overline{\partial}_{2\ell+2}) = \bigoplus_{j=0}^\ell 2 \mathbb{Z}\, \bar{e}_{2j+1, 2(\ell-j)+1}$ and $H_{2m}(Q; \mathbb{Z}) \cong (\mathbb{Z}/2\mathbb{Z})^{\ell+1} = (\mathbb{Z}/2\mathbb{Z})^m$.
+
+For $n = 2m + 1$ ($m \ge 0$), the basis of $\overline{F}_{2m+1}$ splits into $\bar{e}_{2j+1, 2(m-j)}$ ($0 \le j \le m$) and $\bar{e}_{2j, 2(m-j)+1}$ ($0 \le j \le m$), and by~\eqref{eq:26}:
+
+\[
+\overline{\partial}_{2m}(\bar{e}_{2j+1, 2(m-j)}) = -2 \bar{e}_{2j+1, 2(m-j)-1} \;\;(j < m), \qquad \overline{\partial}_{2m}(\bar{e}_{2m+1, 0}) = 0,
+\]
+
+\[
+\overline{\partial}_{2m}(\bar{e}_{2j, 2(m-j)+1}) = 4 \bar{e}_{2j-1, 2(m-j)+1} \;\;(j \ge 1), \qquad \overline{\partial}_{2m}(\bar{e}_{0, 2m+1}) = 0.
+\]
+
+Thus $\ker(\overline{\partial}_{2m})$ has $\mathbb{Z}$-basis consisting of $\bar{e}_{2m+1, 0}$, $\bar{e}_{0, 2m+1}$, and the $m$ combinations $\bar{e}_{2j, 2(m-j)+1} + 2 \bar{e}_{2j-1, 2(m-j)+2}$ for $1 \le j \le m$. On the other hand, $\overline{F}_{2m+2}$ produces the boundaries
+
+\[
+\overline{\partial}_{2m+1}(\bar{e}_{2m+2, 0}) = 4 \bar{e}_{2m+1, 0}, \qquad \overline{\partial}_{2m+1}(\bar{e}_{0, 2m+2}) = 2 \bar{e}_{0, 2m+1},
+\]
+
+\[
+\overline{\partial}_{2m+1}(\bar{e}_{2j, 2(m+1-j)}) = 4 \bar{e}_{2j-1, 2(m+1-j)} + 2 \bar{e}_{2j, 2(m-j)+1} = 2\bigl(\bar{e}_{2j, 2(m-j)+1} + 2 \bar{e}_{2j-1, 2(m-j)+2}\bigr)
+\]
+
+for $1 \le j \le m$, and zero on all odd-odd basis elements. Therefore reducing the coordinate at $\bar{e}_{2m+1, 0}$ modulo $4$ and the coordinates at $\bar{e}_{2j, 2(m-j)+1}$ ($0 \le j \le m$) modulo $2$ induces an isomorphism $H_{2m+1}(Q; \mathbb{Z}) \cong \mathbb{Z}/4\mathbb{Z} \times (\mathbb{Z}/2\mathbb{Z})^{m+1}$.
+\end{proof}
+
+\begin{lemma}[Inversion action on $H_*(C_3; \mathbb{Z})$ and coprime splitting of $H_*(H; \mathbb{Z})$]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item We have $H_{2m}(C_3; \mathbb{Z}) = 0$ for all $m \ge 1$ and $H_{2j+1}(C_3; \mathbb{Z}) \cong \mathbb{Z}/3\mathbb{Z}$ for all $j \ge 0$. Moreover, the inversion automorphism $\theta(x) = x^{-1}$ of $C_3$ acts on $H_{2j+1}(C_3; \mathbb{Z})$ as multiplication by $(-1)^{j+1}$; hence the $\theta$-invariant subgroup $H_n(C_3; \mathbb{Z})^{C_2}$ for $n \ge 1$ is $\mathbb{Z}/3\mathbb{Z}$ when $n \equiv 3 \pmod 4$ and $0$ otherwise.
+\item For every $n \ge 1$, the left and right factor inclusions $C_3 \hookrightarrow H$ and $Q \hookrightarrow H$ induce an isomorphism
+\begin{equation}\label{eq:27}
+H_n(H; \mathbb{Z}) \cong H_n(C_3; \mathbb{Z})^{C_2} \times H_n(Q; \mathbb{Z}).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), the coinvariant complex of $P_*(3)$ is $\dots \xrightarrow{3} \mathbb{Z} \xrightarrow{0} \mathbb{Z} \xrightarrow{3} \mathbb{Z} \xrightarrow{0} \mathbb{Z}$, giving $H_{2m}(C_3; \mathbb{Z}) = 0$ ($m \ge 1$) and $H_{2j+1}(C_3; \mathbb{Z}) \cong \mathbb{Z}/3\mathbb{Z}$. Lift $\theta$ to a chain map $L_* : P_*(3) \to P_*(3)$ satisfying $L_r(g \cdot c) = \theta(g) \cdot L_r(c)$ by setting
+
+\begin{equation}\label{eq:28}
+L_{2j}(1) = 2^j \cdot 1, \qquad L_{2j+1}(1) = 2^j (1 + t_3).
+\end{equation}
+
+Indeed, for $r = 2j$, $\partial_{2j}(L_{2j+1}(1)) = 2^j (t_3 - 1)(1 + t_3) = 2^j (t_3^2 - 1) = L_{2j}(t_3 - 1)$ since $\theta(t_3) = t_3^{-1} = t_3^2$; for $r = 2j + 1$, $\partial_{2j+1}(L_{2j+2}(1)) = 2^{j+1} N_3 = 2^j (\theta(N_3) + \theta(N_3) t_3) = L_{2j+1}(N_3)$ since $\theta$ permutes $C_3$. On $C_3$-coinvariants, $L_{2j+1}$ multiplies by $2^j \cdot 2 = 2^{j+1} \equiv (-1)^{j+1} \pmod 3$. Since $3 \cdot H_{2j+1}(C_3; \mathbb{Z}) = 0$, $\theta_*$ equals multiplication by $(-1)^{j+1}$ on $H_{2j+1}(C_3; \mathbb{Z})$. Thus for $j$ even ($n = 4k + 1$), $\theta_*(z) = -z$, so $\theta_*(z) = z$ forces $2z = 0 = 3z$ and hence $z = 0$; for $j$ odd ($n = 4k + 3$), $\theta_* = \mathrm{id}$ and $H_{4k+3}(C_3; \mathbb{Z})^{C_2} = H_{4k+3}(C_3; \mathbb{Z}) \cong \mathbb{Z}/3\mathbb{Z}$.
+
+For (2), let $\iota_3 : C_3 \hookrightarrow H$ and $\iota_Q : Q \hookrightarrow H$ be the factor inclusions and $q_H : H \twoheadrightarrow Q$ the right projection, with $q_H \circ \iota_Q = \mathrm{id}_Q$. Define $\Psi : H_n(C_3; \mathbb{Z})^{C_2} \times H_n(Q; \mathbb{Z}) \to H_n(H; \mathbb{Z})$ by $\Psi(v, w) = (\iota_3)_*(v) + (\iota_Q)_*(w)$. Since $3 v = 0$ and $8 \cdot H_n(Q; \mathbb{Z}) = 0$ (Lemma 2.4(2)), we have $q_{H*}((\iota_3)_*(v)) = 0$ because both $3$ and $8$ annihilate it and $3 \cdot 3 - 8 = 1$. If $\Psi(v, w) = 0$, applying $q_{H*}$ gives $w = 0$, so $(\iota_3)_*(v) = 0$; over $\mathbb{Z}[1/8]$, $(\iota_3)_*$ is injective on $H_n(C_3; \mathbb{Z}[1/8])^{C_2}$ by Corollary 2.5(2), so $8^t v = 0$ for some $t \ge 0$, which together with $3 v = 0$ forces $v = 0$. For surjectivity, let $u \in H_n(H; \mathbb{Z})$, put $w = q_{H*}(u)$, and set $u' = u - (\iota_Q)_*(w)$, so $q_{H*}(u') = 0$ and $24 u' = 0$. Over $\mathbb{Z}[1/3]$, $q_{H*}$ is an isomorphism (Corollary 2.5(1)), so $3^s u' = 0$ for some $s \ge 0$; combining $3^s (9 u') = 0$ with $8 (9 u') = 3 (24 u') = 0$ yields $9 u' = 0$, hence $3 u' = 3 (25 u' - 24 u') = 3 (16 u') = 2 (24 u') = 0$. Over $\mathbb{Z}[1/8]$, Corollary 2.5(2) supplies $t_1 \ge 0$ and $v_0 \in H_n(C_3; \mathbb{Z})$ such that $8^{t_2}(\theta_*(v_0) - v_0) = 0$ and $8^{t_3}((\iota_3)_*(v_0) - 8^{t_1} u') = 0$; since $3$ annihilates both differences, $\theta_*(v_0) = v_0$ and $(\iota_3)_*(v_0) = 8^{t_1} u'$. Setting $v = (-1)^{t_1} v_0 \in H_n(C_3; \mathbb{Z})^{C_2}$ and using $(-8)^{t_1} \equiv 1 \pmod 3$ together with $3 u' = 0$ gives $(\iota_3)_*(v) = (-8)^{t_1} u' = u'$, hence $\Psi(v, w) = u$.
+\end{proof}
+
+\emph{Proof of Theorem 1.5 and Corollary 1.6.} Combining Theorem 1.4, Lemma 5.1, Lemma 5.2, and Lemma 5.3 (together with $H_n(K_{24}; \mathbb{Z}) \cong H_n(H; \mathbb{Z})$ via $g_*$) yields every assertion of Theorem 1.5, including~\eqref{eq:3} (note that for $n = 4k + 1 = 2(2k) + 1$, $m + 1 = 2k + 1$, and for $n = 4k + 3 = 2(2k + 1) + 1$, $m + 1 = 2k + 2$). Corollary 1.6 is immediate from Theorem 1.5.
+Table~\ref{tab:k24} displays the closed-form integral homology $H_n(K_{24}; \mathbb{Z})$ together with its two coprime summands from~\eqref{eq:27} for degrees $0 \le n \le 10$.
+
+\begin{table}[ht]
+\centering
+\caption{Integral homology of $K_{24}$, $\mathrm{Dic}_3 \times C_2$, and $S_3 \times C_4$ for $0 \le n \le 10$.}
+\label{tab:k24}
+\small
+\begin{tabular}{cccc}
+\hline
+$n$ & $H_n(C_3; \mathbb{Z})^{C_2}$ & $H_n(C_4 \times C_2; \mathbb{Z})$ & $H_n(K_{24}; \mathbb{Z})$ \\
+\hline
+$0$ & $\mathbb{Z}$ & $\mathbb{Z}$ & $\mathbb{Z}$ \\
+$1$ & $0$ & $\mathbb{Z}/4 \times \mathbb{Z}/2$ & $\mathbb{Z}/4 \times \mathbb{Z}/2$ \\
+$2$ & $0$ & $\mathbb{Z}/2$ & $\mathbb{Z}/2$ \\
+$3$ & $\mathbb{Z}/3$ & $\mathbb{Z}/4 \times (\mathbb{Z}/2)^2$ & $\mathbb{Z}/3 \times \mathbb{Z}/4 \times (\mathbb{Z}/2)^2$ \\
+$4$ & $0$ & $(\mathbb{Z}/2)^2$ & $(\mathbb{Z}/2)^2$ \\
+$5$ & $0$ & $\mathbb{Z}/4 \times (\mathbb{Z}/2)^3$ & $\mathbb{Z}/4 \times (\mathbb{Z}/2)^3$ \\
+$6$ & $0$ & $(\mathbb{Z}/2)^3$ & $(\mathbb{Z}/2)^3$ \\
+$7$ & $\mathbb{Z}/3$ & $\mathbb{Z}/4 \times (\mathbb{Z}/2)^4$ & $\mathbb{Z}/3 \times \mathbb{Z}/4 \times (\mathbb{Z}/2)^4$ \\
+$8$ & $0$ & $(\mathbb{Z}/2)^4$ & $(\mathbb{Z}/2)^4$ \\
+$9$ & $0$ & $\mathbb{Z}/4 \times (\mathbb{Z}/2)^5$ & $\mathbb{Z}/4 \times (\mathbb{Z}/2)^5$ \\
+$10$ & $0$ & $(\mathbb{Z}/2)^5$ & $(\mathbb{Z}/2)^5$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Arbitrary Finite Families of Perfect Subgroups}
+
+We now prove Theorem 1.7 and Corollary 1.8 by combining Theorem 1.4 with the alternating group $A_5$ (of order $60$) and its faithful four-dimensional zero-sum permutation module over distinct primes $p \ge 7$.
+
+\subsection{The zero-sum $A_5$-module and perfection of its semidirect product}
+
+For any prime $p \ge 7$, define the four-dimensional $\mathbb{F}_p$-vector space
+
+\begin{equation}\label{eq:29}
+V_p = \biggl\{v = (v_0, v_1, v_2, v_3, v_4) \in \mathbb{F}_p^5 : \sum_{i=0}^4 v_i = 0\biggr\}, \qquad |V_p| = p^4,
+\end{equation}
+
+viewed multiplicatively as an elementary abelian $p$-group of order $p^4$. The alternating group $A_5$ acts on $V_p$ by permuting coordinates: $(\alpha_p(\sigma)(v))_i = v_{\sigma^{-1}(i)}$. Note that $\gcd(p^4, 60) = 1$ because $p \ge 7$ is prime, whereas the prime divisors of $60$ are $2, 3, 5$.
+
+\begin{lemma}[Faithfulness and commutator generation of $V_p$]
+Let $p \ge 7$ be prime.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The action $\alpha_p : A_5 \to \mathrm{Aut}(V_p)$ is injective: if $\sigma \in A_5$ fixes every vector in $V_p$, then $\sigma = 1$.
+\item The group $V_p$ is generated by $\{-v + \alpha_p(\sigma)(v) : v \in V_p,\; \sigma \in A_5\}$.
+\item The group $A_5$ is perfect, and the semidirect product $V_p \rtimes_{\alpha_p} A_5$ (of order $60 p^4$) is perfect.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $i \ne j$ in $\{0, 1, 2, 3, 4\}$, put $e_{i, j} = e_i - e_j \in V_p$, where $e_0, \dots, e_4$ is the standard basis of $\mathbb{F}_p^5$.
+
+For (1), suppose $\sigma \in A_5 \setminus \{1\}$, so $\sigma(i) \ne i$ for some $i$. Pick $j \notin \{i, \sigma(i)\}$ (possible since $5 \ge 3$). Evaluating $\alpha_p(\sigma)(e_{i, j}) = e_{i, j}$ at coordinate $\sigma(i)$ yields $1 = 0$, since $\sigma^{-1}(\sigma(i)) = i \ne j$, $i \ne \sigma(i)$, and $j \ne \sigma(i)$, contradicting $1 \ne 0$ in $\mathbb{F}_p$. Thus $\sigma = 1$.
+
+For (2), given any $i \ne j$, choose distinct $k, \ell \in \{0, 1, 2, 3, 4\} \setminus \{i, j\}$ (possible since $5 - 2 = 3 \ge 2$). The $3$-cycle $\tau = (i\; j\; \ell)$ belongs to $A_5$, fixes $k$, and sends $i$ to $j$, so $\alpha_p(\tau)(e_{k, i}) = e_{k, j}$ and hence
+
+\begin{equation}\label{eq:30}
+\alpha_p(\tau)(e_{k, i}) - e_{k, i} = (e_k - e_j) - (e_k - e_i) = e_{i, j}.
+\end{equation}
+
+Every $v = (v_0, \dots, v_4) \in V_p$ satisfies $v_0 = -\sum_{s=1}^4 v_s$ and therefore decomposes as $v = \sum_{s=1}^4 v_s e_{s, 0}$, a sum of integer multiples of the generators~\eqref{eq:30}.
+
+For (3), $A_5$ is generated by $3$-cycles, and every $3$-cycle is a commutator $[x, y] = x y x^{-1} y^{-1}$ in $A_5$ (for any three distinct elements $a, b, c \in \{0, 1, 2, 3, 4\}$ and the remaining two distinct elements $d, e$, the left-composition identity $[(a\; b\; d), (a\; c\; e)] = (b\; c\; e)(a\; e\; c) = (a\; b\; c)$ realizes $(a\; b\; c)$ as a commutator of two $3$-cycles in $A_5$). In $E_p = V_p \rtimes_{\alpha_p} A_5$, $[E_p, E_p]$ contains $\{0\} \times [A_5, A_5] = \{0\} \times A_5$ as well as $[(-v, 1), (0, \sigma)] = (-v + \alpha_p(\sigma)(v), 1)$ for all $v \in V_p$ and $\sigma \in A_5$, hence all of $V_p \times \{1\}$ by (2), and thus all of $E_p$.
+\end{proof}
+
+\subsection{Normal-Hall centralizer fingerprint and proof of Theorem 1.7 and Corollary 1.8}
+
+\emph{Proof of Theorem 1.7.} Fix an integer $r \ge 2$. Since there are infinitely many primes, choose $r$ distinct primes $p_0 < p_1 < \dots < p_{r-1}$ with $p_0 \ge 7$ (to handle $r$ members uniformly, we use $r$ primes: $p_0$ for $N$ and $p_1, \dots, p_{r-1}$ for $r - 1$ semidirect factors in $Q$, plus one bare $A_5$ factor in $Q$). Specifically, set
+
+\begin{equation}\label{eq:31}
+N = V_{p_0}, \qquad S = A_5, \qquad Q = A_5 \times \prod_{u=1}^{r-1} \bigl(V_{p_u} \rtimes_{\alpha_{p_u}} A_5\bigr),
+\end{equation}
+
+with action $\rho = \alpha_{p_0} : A_5 \to \mathrm{Aut}(V_{p_0})$. Then
+
+\begin{equation}\label{eq:32}
+|N| = p_0^4, \qquad |S| = 60, \qquad |Q| = 60^r \prod_{u=1}^{r-1} p_u^4.
+\end{equation}
+
+Because $p_0 \ge 7$ is prime and distinct from $p_1, \dots, p_{r-1}$, we have $\gcd(|N|, |S|) = \gcd(|N|, |Q|) = 1$. By Lemma 6.1(3), $Q$ is a finite direct product of perfect groups and is therefore perfect, and by Lemma 6.1(2), $N$ is generated by $\{-v + \rho(\sigma)(v) : v \in N,\; \sigma \in S\}$. Applying Theorem 1.4 to $(N, S, Q, \rho)$ produces a countable infinite perfect group $K_r = ((V_{p_0} \rtimes A_5) *_{A_5} B_{A_5}) \times Q$.
+
+For each $i \in \{0, 1, \dots, r - 1\}$, define the surjective projection $\pi_i : Q \to A_5$ onto the $i$-th copy of $A_5$: for $i = 0$, $\pi_0(\sigma_0, ((v_u, \sigma_u))_{u=1}^{r-1}) = \sigma_0$, while for $1 \le i \le r - 1$, $\pi_i(\sigma_0, ((v_u, \sigma_u))_{u=1}^{r-1}) = \sigma_i$. Set $G_i = N \rtimes_{\rho \circ \pi_i} Q$. Then:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Every $G_i$ is finite of the same order $|G_i| = 60^r \prod_{t=0}^{r-1} p_t^4$, and every $G_i$ is perfect (by the exact same commutator check as in Lemma 6.1(3), using perfection of $Q$, surjectivity of $\pi_i$, and Lemma 6.1(2)).
+\item By Theorem 1.4(2), each $G_i$ admits an injective homomorphism $f_i = f_{\pi_i} : G_i \hookrightarrow K_r$ that is both an integral homology equivalence and an integral cohomology equivalence.
+\end{enumerate}
+
+It remains to prove $G_i \not\cong G_j$ for $0 \le i < j \le r - 1$. For each $i \in \{0, \dots, r - 1\}$ and each $t \in \{0, \dots, r - 1\}$, let $U_{i, t} \le G_i$ denote the embedded subgroup $V_{p_t}$: for $t = 0$, $U_{i, 0} = N \times \{1_Q\}$, and for $1 \le t \le r - 1$, $U_{i, t}$ is the subgroup of $G_i$ consisting of elements $(0, (1, ((v_u, 1))_u))$ with $v_u = 0$ for all $u \ne t$. Each $U_{i, t}$ is a \emph{normal Hall subgroup} of $G_i$ of order $p_t^4$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item $U_{i, 0} = \ker(G_i \to Q)$ is normal; for $1 \le t \le r - 1$, $U_{i, t} \subseteq \ker(\pi_i)$ (even when $i = t$, since $\pi_t(1, ((v_u, 1))_u) = 1$), so conjugating by $(w, q) \in G_i$ leaves the $N$-coordinate equal to $0$ and acts on $v_t$ by $\alpha_{p_t}(\sigma_t)$, preserving $U_{i, t}$.
+\item The index is $[G_i : U_{i, t}] = |G_i / U_{i, t}| = 60^r \prod_{s \ne t} p_s^4$, which satisfies $\gcd(p_t^4, |G_i / U_{i, t}|) = 1$ because $p_0, \dots, p_{r-1} \ge 7$ are distinct primes.
+\end{itemize}
+
+Consequently, $U_{i, t}$ is the \emph{unique} subgroup of $G_i$ of order $p_t^4$: if $W \le G_i$ satisfies $|W| = p_t^4$, consider the composite homomorphism $\psi : W \hookrightarrow G_i \twoheadrightarrow G_i / U_{i, t}$. Its image $\mathrm{im}(\psi)$ has order dividing both $|W| = p_t^4$ (by the first isomorphism theorem) and $|G_i / U_{i, t}|$ (by Lagrange's theorem on the normal-Hall quotient $G_i / U_{i, t}$); since $\gcd(p_t^4, |G_i / U_{i, t}|) = 1$, we get $|\mathrm{im}(\psi)| = 1$, hence $W \le U_{i, t}$, and equality of finite orders $|W| = p_t^4 = |U_{i, t}|$ forces $W = U_{i, t}$. Therefore any group isomorphism $\Phi : G_i \xrightarrow{\;\cong\;} G_j$ must satisfy $\Phi(U_{i, t}) = U_{j, t}$ for every $0 \le t \le r - 1$, and consequently $\Phi(C_{G_i}(U_{i, t})) = C_{G_j}(U_{j, t})$ for every $0 \le t \le r - 1$.
+
+Now compute the centralizers using faithfulness of $\alpha_{p_t}$ (Lemma 6.1(1)) and abelianness of $V_{p_t}$: an element $g = (w, (\sigma_0, ((v_u, \sigma_u))_{u=1}^{r-1})) \in G_i$ belongs to $C_{G_i}(U_{i, 0})$ if and only if $\alpha_{p_0}(\pi_i(q)) = \mathrm{id}$, that is, $\pi_i(q) = 1$ (meaning $\sigma_i = 1$), whereas for $1 \le t \le r - 1$ it belongs to $C_{G_i}(U_{i, t})$ if and only if $\alpha_{p_t}(\sigma_t) = \mathrm{id}$, that is, $\sigma_t = 1$. Since $A_5$ is nontrivial (for instance, $(0\; 1\; 2) \ne 1$), this yields the exact centralizer fingerprint
+
+\begin{equation}\label{eq:33}
+C_{G_i}(U_{i, 0}) = C_{G_i}(U_{i, t}) \quad \Longleftrightarrow \quad i = t \qquad (1 \le t \le r - 1).
+\end{equation}
+
+(Indeed, if $i \ne t$, inserting $(0\; 1\; 2)$ into coordinate $\sigma_t$ and the identity everywhere else produces an element of $C_{G_i}(U_{i, 0}) \setminus C_{G_i}(U_{i, t})$.) If $\Phi : G_i \xrightarrow{\;\cong\;} G_j$ existed with $0 \le i < j \le r - 1$, then $1 \le j \le r - 1$, so $C_{G_j}(U_{j, 0}) = C_{G_j}(U_{j, j})$ by~\eqref{eq:33}, applying $\Phi^{-1}$ would give $C_{G_i}(U_{i, 0}) = C_{G_i}(U_{i, j})$, and~\eqref{eq:33} would force $i = j$, a contradiction.
+\emph{Proof of Corollary 1.8.} Execute the construction of the proof of Theorem 1.7 with $r = 2$ and $(p_0, p_1) = (7, 11)$: take $N = V_7$ ($|N| = 7^4 = 2401$), $S = A_5$ ($|S| = 60$), and $Q = A_5 \times (V_{11} \rtimes_{\alpha_{11}} A_5)$ ($|Q| = 60^2 \cdot 11^4 = 3600 \cdot 14641 = 52707600$). Then $G = G_0 \cong (V_7 \rtimes A_5) \times (V_{11} \rtimes A_5)$ and $H = G_1 \cong A_5 \times ((V_7 \times V_{11}) \rtimes A_5)$ are non-isomorphic finite perfect groups (separated by $C_H(U_{1, 0}) = C_H(U_{1, 1})$ versus $C_G(U_{0, 0}) \ne C_G(U_{0, 1})$) of common order
+
+\[
+|G| = |H| = 60^2 \cdot 7^4 \cdot 11^4 = 3600 \cdot 2401 \cdot 14641 = 126550947600,
+\]
+
+both admitting injective integral homology and cohomology equivalences into the single countable infinite perfect group $K = ((V_7 \rtimes A_5) *_{A_5} B_{A_5}) \times (A_5 \times (V_{11} \rtimes A_5))$.
+\section{Abelian Rigidity, Sharp Order-24 Minimality, and the Order-16 Cup-Cube Obstruction}
+
+\subsection{Abelian rigidity and homological invariants}
+
+\emph{Proof of Theorem 1.9.} Let $f : G \to K$ and $g : H \to K$ be integral homology equivalences. For every $n \ge 0$, the composite $g_*^{-1} \circ f_* : H_n(G; \mathbb{Z}) \to H_n(H; \mathbb{Z})$ is an isomorphism of abelian groups. For every group $\Gamma$, the classical isomorphism $H_1(\Gamma; \mathbb{Z}) \cong \Gamma / [\Gamma, \Gamma]$ (sending the $1$-cycle $(x)$ to the coset $x [\Gamma, \Gamma]$; Brown \cite{Bro82}, Chapter II.3) is natural in $\Gamma$. Therefore $H_1(G; \mathbb{Z}) \cong H_1(K; \mathbb{Z}) \cong H_1(H; \mathbb{Z})$ yields a multiplicative group isomorphism $G / [G, G] \cong H / [H, H]$. Moreover, $\Gamma$ is perfect if and only if $\Gamma / [\Gamma, \Gamma]$ is trivial, which holds if and only if $H_1(\Gamma; \mathbb{Z}) = 0$; hence $G$ is perfect if and only if $K$ is perfect, and if and only if $H$ is perfect. Finally, if $G$ and $H$ are abelian, then $[G, G] = 1$ and $[H, H] = 1$, so $G \cong G / [G, G] \cong H / [H, H] \cong H$.
+\subsection{Sharp order-$24$ minimality for coprime surjective twists}
+
+\emph{Proof of Theorem 1.10.} Let $N$, $S$, and $Q$ be finite groups with $\gcd(|N|, |Q|) = 1$, let $\rho : S \to \mathrm{Aut}(N)$ be a homomorphism, and let $\pi_1, \pi_2 : Q \to S$ be surjective homomorphisms with $|N \rtimes_{\rho \circ \pi_1} Q| = |N| |Q| \le 23$. We prove that $N \rtimes_{\rho \circ \pi_1} Q \cong N \rtimes_{\rho \circ \pi_2} Q$ by constructing an automorphism $\psi \in \mathrm{Aut}(Q)$ such that $\rho(\pi_1(\psi(q))) = \rho(\pi_2(q))$ for all $q \in Q$ (whereupon $(x, q) \mapsto (x, \psi(q))$ is a group isomorphism $N \rtimes_{\rho \circ \pi_2} Q \xrightarrow{\;\cong\;} N \rtimes_{\rho \circ \pi_1} Q$). Passing from $S$ to $\rho(S) \le \mathrm{Aut}(N)$ if necessary, notice first:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{If $|N| \le 2$, then $\mathrm{Aut}(N)$ is trivial}: any $\alpha \in \mathrm{Aut}(N)$ fixes $1_N$, and if $x \in N \setminus \{1_N\}$ satisfied $\alpha(x) \ne x$, then $1_N, x, \alpha(x)$ would be three distinct elements of $N$, contradicting $|N| \le 2$. Hence $\rho$ is trivial and $\psi = \mathrm{id}_Q$ gives the isomorphism.
+\item \emph{If $|S| = 1$, then $\pi_1 = \pi_2$} is the unique map into a trivial group, so $\psi = \mathrm{id}_Q$ works.
+\item \emph{If $|S| = |Q|$, then both $\pi_1$ and $\pi_2$ are bijections} (surjective maps between finite sets of the same cardinality), hence group isomorphisms $Q \xrightarrow{\;\cong\;} S$; setting $\psi = \pi_1^{-1} \circ \pi_2 \in \mathrm{Aut}(Q)$ satisfies $\pi_1 \circ \psi = \pi_2$.
+\end{enumerate}
+
+Assume henceforth that $|N| \ge 3$, $|S| \ge 2$, and $|S| < |Q|$. Because $\pi_1 : Q \to S$ is surjective, $|S|$ is a proper divisor of $|Q|$ with $|S| \ge 2$, so $|Q| = k |S|$ with $k \ge 2$, and hence $|Q| \ge 4$. Together with $|N| \ge 3$ and $|N| |Q| \le 23$, we obtain $|Q| \le \lfloor 23 / 3 \rfloor = 7$, and since $|Q|$ is composite ($k \ge 2$ and $|S| \ge 2$), the only possibilities for $(|Q|, |S|)$ are $(4, 2)$ and $(6, 2)$ or $(6, 3)$.
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case $(|Q|, |S|) \in \{(6, 2), (6, 3)\}$}: then $|N| \le \lfloor 23 / 6 \rfloor = 3$, forcing $|N| = 3$, which contradicts $\gcd(|N|, |Q|) = \gcd(3, 6) = 1$.
+\item \emph{Case $(|Q|, |S|) = (4, 2)$}: then $\gcd(|N|, 4) = 1$ and $3 \le |N| \le \lfloor 23 / 4 \rfloor = 5$, leaving only $(|N|, |Q|, |N| |Q|) \in \{(3, 4, 12), (5, 4, 20)\}$. In fact, \emph{for every $|N|$}, any two surjective homomorphisms $\pi_1, \pi_2 : Q \to S$ with $|Q| = 4$ and $|S| = 2$ differ by an automorphism $\psi \in \mathrm{Aut}(Q)$: since $|S| = 2$, $S = \{1_S, s_0\}$ satisfies $s^2 = 1_S$ for all $s \in S$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $Q$ has an element $g$ of order $4$ (so $Q = \{1, g, g^2, g^3\} \cong C_4$), then for every homomorphism $\pi : Q \to S$ we have $\pi(g^2) = \pi(g)^2 = 1_S$; if $\pi(g) = 1_S$ then $\pi$ is trivial on all of $Q$, contradicting surjectivity, so $\pi_1(g) = s_0 = \pi_2(g)$ and $\pi_1 = \pi_2$ (take $\psi = \mathrm{id}_Q$).
+\item Otherwise, every element of $Q$ satisfies $q^2 = 1_Q$, so $Q$ is abelian (an elementary abelian $2$-group of order $4$). Each $\ker(\pi_i)$ has order $|Q| / |S| = 2$, hence $\ker(\pi_i) = \{1_Q, k_i\}$ for a unique non-identity element $k_i \in Q \setminus \{1_Q\}$. Pick $u_i \in Q$ with $\pi_i(u_i) = s_0$, so $u_i \notin \{1_Q, k_i\}$ and $Q = \{1_Q, k_i, u_i, k_i u_i\}$. Sending $1_Q \mapsto 1_Q$, $k_2 \mapsto k_1$, $u_2 \mapsto u_1$, and $k_2 u_2 \mapsto k_1 u_1$ defines a group automorphism $\psi \in \mathrm{Aut}(Q)$ (an $\mathbb{F}_2$-linear automorphism of $\mathbb{F}_2^2$) satisfying $\pi_1 \circ \psi = \pi_2$.
+\end{itemize}
+\end{itemize}
+
+In every case $N \rtimes_{\rho \circ \pi_1} Q \cong N \rtimes_{\rho \circ \pi_2} Q$, contradicting the hypothesis. Thus $|N| |Q| \ge 24$, and Theorem 1.5 shows that the bound $24 = 3 \cdot 8$ is sharp.
+Table~\ref{tab:min24} summarizes all $13$ coprime pairs $(|N|, |Q|)$ with $|N| \ge 3$, $|Q| \ge 2$, $\gcd(|N|, |Q|) = 1$, and $|N| |Q| < 24$, showing how every case collapses and how $24 = 3 \cdot 8$ is the first surviving order.
+
+\begin{table}[ht]
+\centering
+\caption{Complete census of coprime pairs $(|N|, |Q|)$ with $|N| \ge 3$, $|Q| \ge 2$, and $|N| |Q| < 24$.}
+\label{tab:min24}
+\small
+\begin{tabular}{cccl}
+\hline
+$|N| |Q|$ & $(|N|, |Q|)$ & Divisors $|S| \ge 2$ of $|Q|$ & Reason $N \rtimes_{\rho \circ \pi_1} Q \cong N \rtimes_{\rho \circ \pi_2} Q$ \\
+\hline
+$6$ & $(3, 2)$ & $2$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$10$ & $(5, 2)$ & $2$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$12$ & $(3, 4)$ & $2, 4$ & $\mathrm{Aut}(Q)$ transitive on $Q \twoheadrightarrow C_2$ \\
+$12$ & $(4, 3)$ & $3$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$14$ & $(7, 2)$ & $2$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$15$ & $(3, 5)$ & $5$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$15$ & $(5, 3)$ & $3$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$18$ & $(9, 2)$ & $2$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$20$ & $(4, 5)$ & $5$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$20$ & $(5, 4)$ & $2, 4$ & $\mathrm{Aut}(Q)$ transitive on $Q \twoheadrightarrow C_2$ \\
+$21$ & $(3, 7)$ & $7$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$21$ & $(7, 3)$ & $3$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+$22$ & $(11, 2)$ & $2$ & $|S| = |Q|$: $\psi = \pi_1^{-1} \circ \pi_2$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{The order-$16$ multiplicative $\mathbb{F}_2$ cup-cube obstruction}
+
+For an arbitrary group $\Gamma$, define the \emph{inhomogeneous mod-$2$ cup cube} of a homomorphism $\alpha \in \mathrm{Hom}(\Gamma, \mathbb{F}_2) \cong H^1(\Gamma; \mathbb{F}_2)$ (where $\mathbb{F}_2 = \mathbb{Z}/2\mathbb{Z}$ additively) to be the $3$-cochain
+
+\begin{equation}\label{eq:34}
+\kappa_\Gamma(\alpha) \in C^3(\Gamma; \mathbb{F}_2), \qquad \kappa_\Gamma(\alpha)(g_0, g_1, g_2) = \alpha(g_0)\, \alpha(g_1)\, \alpha(g_2).
+\end{equation}
+
+Using $\alpha(x y) = \alpha(x) + \alpha(y)$ and $2 = 0$ in $\mathbb{F}_2$, the degree-$3$ coboundary of $\kappa_\Gamma(\alpha)$ vanishes identically:
+
+\[
+(d^3 \kappa_\Gamma(\alpha))(g_0, g_1, g_2, g_3) = \alpha_1 \alpha_2 \alpha_3 + (\alpha_0 + \alpha_1) \alpha_2 \alpha_3 + \alpha_0 (\alpha_1 + \alpha_2) \alpha_3 + \alpha_0 \alpha_1 (\alpha_2 + \alpha_3) + \alpha_0 \alpha_1 \alpha_2 = 0,
+\]
+
+where $\alpha_i = \alpha(g_i)$. Thus $[\kappa_\Gamma(\alpha)] = [\alpha]^3 \in H^3(\Gamma; \mathbb{F}_2)$ is well-defined, and for every group homomorphism $f : \Gamma \to K$ and every $\beta \in \mathrm{Hom}(K, \mathbb{F}_2)$, we have $f^\#(\kappa_K(\beta)) = \kappa_\Gamma(\beta \circ f)$, hence $f^*([\kappa_K(\beta)]) = [\kappa_\Gamma(\beta \circ f)]$. Call a group $\Gamma$ \emph{cup-cube degenerate} if there exists a nonzero homomorphism $\alpha \in \mathrm{Hom}(\Gamma, \mathbb{F}_2)$ with $[\kappa_\Gamma(\alpha)] = 0$ in $H^3(\Gamma; \mathbb{F}_2)$, that is, there exists a $2$-cochain $\beta : \Gamma \times \Gamma \to \mathbb{F}_2$ satisfying
+
+\begin{equation}\label{eq:35}
+\beta(y, z) + \beta(x y, z) + \beta(x, y z) + \beta(x, y) = \alpha(x)\, \alpha(y)\, \alpha(z) \qquad \text{for all } x, y, z \in \Gamma.
+\end{equation}
+
+\begin{lemma}[Invariance of cup-cube degeneracy and involution criterion]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item If $f : \Gamma \to K$ is an integral homology equivalence, then $\Gamma$ is cup-cube degenerate if and only if $K$ is cup-cube degenerate.
+\item For $C_2 = \{1, t\}$ and the unique nonzero homomorphism $\chi : C_2 \to \mathbb{F}_2$ ($\chi(t) = 1$), we have $[\kappa_{C_2}(\chi)] \ne 0$ in $H^3(C_2; \mathbb{F}_2)$. Consequently, if $\alpha \in \mathrm{Hom}(\Gamma, \mathbb{F}_2)$ satisfies $\alpha(u) = 1$ for some element $u \in \Gamma$ with $u^2 = 1$, then $[\kappa_\Gamma(\alpha)] \ne 0$ in $H^3(\Gamma; \mathbb{F}_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), Proposition 2.2 with $k = \mathbb{F}_2$ implies that $f^* : H^n(K; \mathbb{F}_2) \to H^n(\Gamma; \mathbb{F}_2)$ is an isomorphism for every $n \ge 0$. In degree $1$ (since $d^0 = 0$ on trivial modules), this says precisely that precomposition $\beta \mapsto \beta \circ f$ is a bijection $\mathrm{Hom}(K, \mathbb{F}_2) \to \mathrm{Hom}(\Gamma, \mathbb{F}_2)$, and in degree $3$ injectivity of $f^*$ gives $[\kappa_K(\beta)] = 0$ if and only if $[\kappa_\Gamma(\beta \circ f)] = f^*([\kappa_K(\beta)]) = 0$.
+
+For (2), suppose $\beta : C_2 \times C_2 \to \mathbb{F}_2$ satisfied~\eqref{eq:35} for $\alpha = \chi$. Evaluating~\eqref{eq:35} at $(x, y, z) = (1, 1, 1)$ gives $\beta(1, 1) = 0$; evaluating at $(t, t, t)$ gives $\beta(t, t) + \beta(1, t) + \beta(t, 1) + \beta(t, t) = \chi(t)^3 = 1$, hence $\beta(1, t) + \beta(t, 1) = 1$; whereas evaluating at $(t, 1, t)$ gives $\beta(1, t) + \beta(t, t) + \beta(t, t) + \beta(t, 1) = \chi(t) \chi(1) \chi(t) = 0$, hence $\beta(1, t) + \beta(t, 1) = 0$, contradicting $1 \ne 0$ in $\mathbb{F}_2$. If $u \in \Gamma$ satisfies $u^2 = 1$ and $\alpha(u) = 1$, restricting along the homomorphism $C_2 \to \Gamma$ sending $t \mapsto u$ pulls $\alpha$ back to $\chi$ and maps a cobounding cochain for $\kappa_\Gamma(\alpha)$ to one for $\kappa_{C_2}(\chi)$, impossible.
+\end{proof}
+
+\emph{Proof of Theorem 1.11.} Realize $Q_8$ explicitly on $(\mathbb{Z}/4\mathbb{Z}) \times (\mathbb{Z}/2\mathbb{Z})$ with multiplication
+
+\begin{equation}\label{eq:36}
+(a_1, b_1) \cdot (a_2, b_2) = \bigl(a_1 + (-1)^{b_1} a_2 + 2 b_1 b_2,\, b_1 + b_2\bigr),
+\end{equation}
+
+where $(-1)^0 = 1$, $(-1)^1 = 3$, and $2 b_1 b_2$ equals $2$ if $b_1 = b_2 = 1$ and $0$ otherwise; put $G = Q_8 \times C_2$ (order $8 \cdot 2 = 16$). Realize the central product $H = D_8 * C_4$ explicitly on $(\mathbb{Z}/4\mathbb{Z}) \times (\mathbb{Z}/2\mathbb{Z}) \times (\mathbb{Z}/2\mathbb{Z})$ with multiplication
+
+\begin{equation}\label{eq:37}
+(a_1, b_1, c_1) \cdot (a_2, b_2, c_2) = \bigl(a_1 + (-1)^{b_1} a_2 + 2 c_1 c_2,\, b_1 + b_2,\, c_1 + c_2\bigr),
+\end{equation}
+
+of order $4 \cdot 2 \cdot 2 = 16$ (the subgroup $\{(a, b, 0)\}$ is $D_8$ generated by $r = (1, 0, 0)$ of order $4$ and the reflection $s = (0, 1, 0)$ of order $2$ with $s r s^{-1} = r^{-1}$, while $z = (0, 0, 1)$ generates the central $C_4$ with $z^2 = (2, 0, 0) = r^2$).
+
+\emph{Abelianizations.} The surjective homomorphism $G \to \mathbb{F}_2^3$ sending $((a, b), c) \mapsto (a \bmod 2, b, c)$ has kernel $\{((0, 0), 0), ((2, 0), 0)\} = [G, G]$ (since $[((1, 0), 0), ((0, 1), 0)] = ((2, 0), 0)$), and the surjective homomorphism $H \to \mathbb{F}_2^3$ sending $(a, b, c) \mapsto (a \bmod 2, b, c)$ has kernel $\{(0, 0, 0), (2, 0, 0)\} = [H, H]$ (since $[(1, 0, 0), (0, 1, 0)] = (2, 0, 0)$). Thus $H_1(G; \mathbb{Z}) \cong H_1(H; \mathbb{Z}) \cong (\mathbb{Z}/2\mathbb{Z})^3$.
+
+\emph{Cup-cube degeneracy of $G = Q_8 \times C_2$.} For $x = (a, b) \in Q_8$ with $a \in \{0, 1, 2, 3\}$ and $b \in \{0, 1\}$, define its three $\mathbb{F}_2$-valued bit coordinates $\bar{a}(x) = (a \bmod 2) \in \mathbb{F}_2$, $q(x) = (\lfloor a / 2 \rfloor \bmod 2) \in \mathbb{F}_2$, and $\bar{b}(x) = b \in \mathbb{F}_2$. From~\eqref{eq:36} one checks on all pairs in $Q_8$ that $\bar{a}(x y) = \bar{a}(x) + \bar{a}(y)$, $\bar{b}(x y) = \bar{b}(x) + \bar{b}(y)$, and
+
+\begin{equation}\label{eq:38}
+q(x y) = q(x) + q(y) + \bar{a}(x) \bar{a}(y) + \bar{b}(x) \bar{a}(y) + \bar{b}(x) \bar{b}(y).
+\end{equation}
+
+Define the explicit $10$-term polynomial $2$-cochain $\beta_0 : Q_8 \times Q_8 \to \mathbb{F}_2$ by writing $(a_1, q_1, b_1) = (\bar{a}(x), q(x), \bar{b}(x))$ and $(a_2, q_2, b_2) = (\bar{a}(y), q(y), \bar{b}(y))$ and setting
+
+\begin{equation}\label{eq:39}
+\begin{aligned}
+\beta_0(x, y) =\;& q_1 a_2 + a_1 q_1 a_2 + q_1 q_2 + a_1 b_1 q_2 + a_1 a_2 q_2 \\
+&+ a_1 q_1 b_2 + q_1 b_1 b_2 + q_1 a_2 b_2 + a_1 q_2 b_2 + b_1 q_2 b_2.
+\end{aligned}
+\end{equation}
+
+Substituting the three multiplication rules above (including~\eqref{eq:38}) into $\beta_0(y, z) + \beta_0(x y, z) + \beta_0(x, y z) + \beta_0(x, y)$ and reducing via $u^2 = u$ and $2 u = 0$ in $\mathbb{F}_2$ cancels every monomial except $a_1 a_2 a_3 = \bar{a}(x) \bar{a}(y) \bar{a}(z)$. Pulling both $\bar{a}$ and $\beta_0$ back along the first projection $\mathrm{pr}_1 : G = Q_8 \times C_2 \to Q_8$ gives a nonzero homomorphism $\alpha_0 = \bar{a} \circ \mathrm{pr}_1 \in \mathrm{Hom}(G, \mathbb{F}_2)$ (since $\alpha_0((1, 0), 0) = 1$) whose cup cube is the coboundary of $\beta_0 \circ (\mathrm{pr}_1 \times \mathrm{pr}_1)$. Thus $G$ is cup-cube degenerate.
+
+\emph{Cup-cube non-degeneracy of $H = D_8 * C_4$.} Consider the three elements
+
+\begin{equation}\label{eq:40}
+w_0 = (1, 1, 0), \qquad w_1 = (0, 1, 0), \qquad w_2 = (1, 0, 1) \qquad \text{in } H.
+\end{equation}
+
+By~\eqref{eq:37}, all three are involutions: $w_0^2 = (1 - 1, 0, 0) = (0, 0, 0)$, $w_1^2 = (0, 0, 0)$, and $w_2^2 = (1 + 1 + 2, 0, 0) = (0, 0, 0)$. Let $\alpha \in \mathrm{Hom}(H, \mathbb{F}_2)$ be any homomorphism with $[\kappa_H(\alpha)] = 0$. By Lemma 7.1(2), we must have $\alpha(w_0) = 0$, $\alpha(w_1) = 0$, and $\alpha(w_2) = 0$. Since $(1, 0, 0) = w_0 w_1$ and $(0, 0, 1) = (3, 0, 0) w_2 = (1, 0, 0)^3 w_2$, it follows that $\alpha(1, 0, 0) = \alpha(w_0) + \alpha(w_1) = 0$ and $\alpha(0, 0, 1) = 3 \alpha(1, 0, 0) + \alpha(w_2) = 0$. Because $(1, 0, 0)$, $w_1 = (0, 1, 0)$, and $(0, 0, 1)$ generate $H$, we conclude that $\alpha = 0$. Thus $H$ is \emph{not} cup-cube degenerate.
+
+\emph{Conclusion.} If there existed a group $K$ and integral homology equivalences $f : G \to K$ and $g : H \to K$, then applying Lemma 7.1(1) to $f$ and then to $g$ would transfer cup-cube degeneracy from $G$ to $K$ and from $K$ to $H$, a contradiction. In particular, $G \not\cong H$ (as any isomorphism $\varphi : G \xrightarrow{\;\cong\;} H$ would yield integral homology equivalences $\varphi : G \to H$ and $\mathrm{id}_H : H \to H$).
+\begin{remark}[Full cubic cone and low-degree additive coincidence at order $16$]
+Because every nonzero homomorphism $Q_8 \to \mathbb{F}_2$ lies in a single $\mathrm{Aut}(Q_8)$-orbit while every $\alpha \in \mathrm{Hom}(Q_8 \times C_2, \mathbb{F}_2)$ that is nontrivial on the $C_2$ factor restricts nontrivially to the involution $((0, 0), 1)$, the cubic cone $\{\alpha \in H^1(-; \mathbb{F}_2) : \alpha^3 = 0\}$ has cardinality exactly $4$ for $Q_8 \times C_2$ (all four classes pulled back from $Q_8$) and cardinality exactly $1$ for $D_8 * C_4$ (only the zero class), as summarized in Table~\ref{tab:ord16}. Unformalized finite-resolution calculations show further that $Q_8 \times C_2$ and $D_8 * C_4$ share the same additive integral homology $H_k(-; \mathbb{Z}) \cong (\mathbb{Z}, (\mathbb{Z}/2)^3, (\mathbb{Z}/2)^2, \mathbb{Z}/8 \times (\mathbb{Z}/2)^3, (\mathbb{Z}/2)^3)$ for $0 \le k \le 4$ and the same mod-$2$ cohomology dimensions $\dim_{\mathbb{F}_2} H^k(-; \mathbb{F}_2) = (1, 3, 5, 6, 7, 9)$ for $0 \le k \le 5$, illustrating why the multiplicative cup product in Theorem 1.11 detects the obstruction strictly before low-degree additive invariants do.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Invariants separating $Q_8 \times C_2$ and $D_8 * C_4$ in Theorem~1.11 and Remark~7.2.}
+\label{tab:ord16}
+\small
+\begin{tabular}{lcccccc}
+\hline
+Group & Order & Center & $H_1(-; \mathbb{Z})$ & Involutions & Order $4$ & $|\{\alpha \in H^1(-; \mathbb{F}_2) : \alpha^3 = 0\}|$ \\
+\hline
+$Q_8 \times C_2$ & $16$ & $C_2 \times C_2$ & $(\mathbb{Z}/2)^3$ & $3$ & $12$ & $4$ \\
+$D_8 * C_4$ & $16$ & $C_4$ & $(\mathbb{Z}/2)^3$ & $7$ & $8$ & $1$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BDH80}
+G. Baumslag, E. Dyer, and A. Heller, \emph{The topology of discrete groups}, J. Pure Appl. Algebra 16 (1980), no. 1, 1--47. \url{https://doi.org/10.1016/0022-4049(80)90040-7}
+
+\bibitem{BDM83}
+G. Baumslag, E. Dyer, and C. F. Miller III, \emph{On the integral homology of finitely presented groups}, Topology 22 (1983), no. 1, 27--46. \url{https://doi.org/10.1016/0040-9383(83)90044-7}
+
+\bibitem{Ber89}
+A. J. Berrick, \emph{Universal groups, binate groups and acyclicity}, in \emph{Group Theory (Singapore, 1987)}, de Gruyter, Berlin, 1989, pp. 253--266.
+
+\bibitem{BG04}
+M. R. Bridson and F. J. Grunewald, \emph{Grothendieck's problems concerning profinite completions and representations of groups}, Ann. of Math. (2) 160 (2004), no. 1, 359--373. \url{https://doi.org/10.4007/annals.2004.160.359}
+
+\bibitem{Bro82}
+K. S. Brown, \emph{Cohomology of Groups}, Grad. Texts in Math., vol. 87, Springer, New York, 1982. \url{https://doi.org/10.1007/978-1-4684-9327-6}
+
+\bibitem{Cul78}
+M. Culler, \emph{Homology equivalent finite groups are isomorphic}, Proc. Amer. Math. Soc. 72 (1978), no. 1, 218--220. \url{https://doi.org/10.1090/S0002-9939-1978-0486195-0}
+
+\bibitem{dHM83}
+P. de la Harpe and D. McDuff, \emph{Acyclic groups of automorphisms}, Comment. Math. Helv. 58 (1983), no. 1, 48--71. \url{https://doi.org/10.1007/BF02564624}
+
+\bibitem{Eve61}
+L. Evens, \emph{The cohomology ring of a finite group}, Trans. Amer. Math. Soc. 101 (1961), no. 2, 224--239. \url{https://doi.org/10.1090/S0002-9947-1961-0137742-1}
+
+\bibitem{HH79}
+J.-C. Hausmann and D. Husemoller, \emph{Acyclic maps}, Enseign. Math. (2) 25 (1979), no. 1--2, 53--75.
+
+\bibitem{HNN49}
+G. Higman, B. H. Neumann, and H. Neumann, \emph{Embedding theorems for groups}, J. London Math. Soc. 24 (1949), no. 4, 247--254. \url{https://doi.org/10.1112/jlms/s1-24.4.247}
+
+\bibitem{Ili16}
+Ilias A., \emph{Finite groups inside an infinite group with the same homology}, MathOverflow question 238770, May 13, 2016 (revised April 30, 2021). \url{https://mathoverflow.net/questions/238770}
+
+\bibitem{Jac78}
+S. Jackowski, \emph{Group homomorphisms inducing isomorphisms of cohomology}, Topology 17 (1978), no. 3, 303--307. \url{https://doi.org/10.1016/0040-9383(78)90035-6}
+
+\bibitem{KT76}
+D. M. Kan and W. P. Thurston, \emph{Every connected space has the homology of a $K(\pi, 1)$}, Topology 15 (1976), no. 3, 253--258. \url{https://doi.org/10.1016/0040-9383(76)90040-9}
+
+\bibitem{MP96}
+J. Martino and S. Priddy, \emph{Unstable homotopy classification of $BG_p^\wedge$}, Math. Proc. Cambridge Philos. Soc. 119 (1996), no. 1, 119--137. \url{https://doi.org/10.1017/S030500410007403X}
+
+\bibitem{Mat71}
+J. N. Mather, \emph{The vanishing of the homology of certain groups of homeomorphisms}, Topology 10 (1971), no. 4, 297--298. \url{https://doi.org/10.1016/0040-9383(71)90022-X}
+
+\bibitem{Mau81}
+C. R. F. Maunder, \emph{A short proof of a theorem of Kan and Thurston}, Bull. London Math. Soc. 13 (1981), no. 4, 325--327. \url{https://doi.org/10.1112/blms/13.4.325}
+
+\bibitem{Ser80}
+J.-P. Serre, \emph{Trees}, Springer, Berlin, 1980. \url{https://doi.org/10.1007/978-3-642-61856-7}
+
+\bibitem{Swa60}
+R. G. Swan, \emph{Periodic resolutions for finite groups}, Ann. of Math. (2) 72 (1960), no. 2, 267--291. \url{https://doi.org/10.2307/1970135}
+
+\end{thebibliography}
+
+\end{document}
